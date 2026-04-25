@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrance Exams - Admission Sphere</title>
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/colleges.css">
+    <script src="https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+    <script src="js/supabase-config.js"></script>
+    <style>
+        body {
+            background: #fbfbfc;
+        }
+
+        .exam-card-new {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            margin-bottom: 1.2rem;
+            transition: var(--transition);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+        }
+
+        .exam-card-new:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-3px);
+            border-color: rgba(211,70,40,0.2);
+        }
+
+        .ex-tags {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .ex-tags span {
+            border: 1px solid var(--border-color);
+            padding: 0.25rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        .ex-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .ex-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 2fr 1fr;
+            gap: 1.5rem;
+            align-items: start;
+        }
+
+        @media(max-width: 800px) {
+            .ex-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media(max-width: 500px) {
+            .ex-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .ex-col {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+
+        .ex-col i {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-top: 2px;
+        }
+
+        .ex-txt {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .ex-txt span.lbl {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .ex-txt span.val {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .btn-ex-view {
+            border: 1px solid var(--border-color);
+            background: white;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-weight: 500;
+            color: var(--text-dark);
+            font-size: 0.85rem;
+            margin-top: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .btn-ex-view:hover {
+            background: var(--bg-light);
+            border-color: #ccc;
+        }
+
+        /* Pagination Styles */
+        .pagination-area {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .page-ctrls {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .page-btn {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: white;
+            border: 1px solid var(--border-color);
+            color: var(--text-dark);
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .page-btn:hover {
+            background: var(--bg-light);
+            border-color: #ccc;
+        }
+
+        .page-btn.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .page-btn.arr {
+            border: transparent;
+            background: transparent;
+        }
+
+        .per-page-sel {
+            padding: 0.3rem 0.5rem;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            background: white;
+            font-family: inherit;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <div class="logo-box">as</div>
+                <div style="display:flex; flex-direction:column; margin-left:10px;">
+                    <span style="font-weight:700; color:var(--text-dark); line-height:1; font-size:1.1rem;">Admission Sphere</span>
+                    <span style="font-size:0.75rem; color:var(--text-muted); line-height:1; margin-top:0.2rem;">gateway to higher education</span>
+                </div>
+            </a>
+            <div class="nav-links">
+                <a href="colleges.html" class="nav-link">Colleges</a>
+                <a href="courses.html" class="nav-link">Courses</a>
+                <a href="exams.html" class="nav-link text-primary">Exams</a>
+            </div>
+            <div class="nav-search">
+                <i class="ri-search-line search-icon"></i>
+                <input type="text" placeholder="Search colleges, courses, exams...">
+                <button class="search-btn">Search</button>
+            </div>
+            <div class="nav-actions">
+                <a href="dashboard.html" class="nav-signin" style="display:flex; align-items:center; gap:0.4rem;"><i class="ri-user-line"></i> Profile</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header (Entrance Exams) -->
+    <div class="page-header-soft">
+        <h1 class="page-header-title">
+            Entrance <span class="text-primary">Exams</span>
+        </h1>
+        <p class="page-header-desc">
+            Stay updated with important entrance exams and their application deadlines. Find the right exam for your desired course and college.
+        </p>
+    </div>
+
+    <!-- Main Layout -->
+    <div class="colleges-layout" style="padding-top: 3rem;">
+
+        <!-- Sidebar -->
+        <aside class="colleges-sidebar">
+            <div class="filter-box" style="background:white; border:1px solid var(--border-color); padding: 1.5rem;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;">
+                    <h3 style="font-size:1.2rem; display:flex; align-items:center; gap:0.5rem; margin:0;">
+                        <i class="ri-filter-3-line text-primary"></i> Filters
+                    </h3>
+                    <button onclick="clearFilters()" style="background:none;border:1px solid #e2e8f0;padding:0.2rem 0.6rem;border-radius:6px;font-size:0.75rem;cursor:pointer;color:var(--text-muted);">Clear All</button>
+                </div>
+
+                <!-- Stream Filter -->
+                <div style="margin-bottom:2rem;">
+                    <span style="font-weight:600; display:flex; align-items:center; gap:0.5rem; margin-bottom:1rem;"><span style="color:#d34628;">●</span> Stream</span>
+                    <div class="filter-list" id="stream-filters" style="max-height: 200px; overflow-y:auto;">
+                        <label class="custom-radio"><input type="radio" name="st" value="Engineering" onchange="applyFilters()"><span class="radio-mark"></span> Engineering</label>
+                        <label class="custom-radio"><input type="radio" name="st" value="Commerce" onchange="applyFilters()"><span class="radio-mark"></span> Commerce</label>
+                        <label class="custom-radio"><input type="radio" name="st" value="Management" onchange="applyFilters()"><span class="radio-mark"></span> Management</label>
+                        <label class="custom-radio"><input type="radio" name="st" value="Medical" onchange="applyFilters()"><span class="radio-mark"></span> Medical</label>
+                        <label class="custom-radio"><input type="radio" name="st" value="Arts" onchange="applyFilters()"><span class="radio-mark"></span> Arts</label>
+                        <label class="custom-radio"><input type="radio" name="st" value="Pharmacy" onchange="applyFilters()"><span class="radio-mark"></span> Pharmacy</label>
+                        <label class="custom-radio"><input type="radio" name="st" value="Agriculture" onchange="applyFilters()"><span class="radio-mark"></span> Agriculture</label>
+                        <label class="custom-radio"><input type="radio" name="st" value="Law" onchange="applyFilters()"><span class="radio-mark"></span> Law</label>
+                        <label class="custom-radio"><input type="radio" name="st" value="Dental" onchange="applyFilters()"><span class="radio-mark"></span> Dental</label>
+                        <label class="custom-radio"><input type="radio" name="st" value="Hospitality" onchange="applyFilters()"><span class="radio-mark"></span> Hospitality</label>
+                    </div>
+                </div>
+
+                <!-- Level Filter -->
+                <div>
+                    <span style="font-weight:600; display:flex; align-items:center; gap:0.5rem; margin-bottom:1rem;"><span style="color:#3b82f6;">●</span> Level</span>
+                    <div class="filter-list" id="level-filters">
+                        <label class="custom-radio"><input type="radio" name="lvl" value="National" onchange="applyFilters()"><span class="radio-mark" style="border-color:#3b82f6;"></span> National</label>
+                        <label class="custom-radio"><input type="radio" name="lvl" value="State" onchange="applyFilters()"><span class="radio-mark" style="border-color:#3b82f6;"></span> State</label>
+                        <label class="custom-radio"><input type="radio" name="lvl" value="University" onchange="applyFilters()"><span class="radio-mark" style="border-color:#3b82f6;"></span> University</label>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Right Content -->
+        <main class="colleges-content">
+            <p style="color:var(--text-muted); margin-bottom:1.5rem; font-size:1rem;" id="results-count">Showing 1-10 of
+                35 exams</p>
+
+            <div id="exams-grid">
+                <div style="padding: 2rem; text-align:center; color: var(--text-muted);">
+                    <i class="ri-loader-4-line ri-spin" style="font-size:2rem; display:block; margin-bottom:1rem;"></i>
+                    Loading massive dataset from simulated_exams.csv...
+                </div>
+            </div>
+
+            <!-- Pagination Bar -->
+            <div class="pagination-area" style="display:none;" id="pagination">
+                <div style="color:var(--text-muted); font-size:0.9rem;" id="pag-label">Showing 1 to 10 of 35 results
+                </div>
+                <div style="display:flex; align-items:center; gap:1.5rem;">
+                    <div
+                        style="color:var(--text-muted); font-size:0.9rem; display:flex; align-items:center; gap:0.5rem;">
+                        Per page:
+                        <select class="per-page-sel">
+                            <option>10</option>
+                            <option>20</option>
+                            <option>50</option>
+                        </select>
+                    </div>
+                    <div class="page-ctrls">
+                        <button class="page-btn arr"><i class="ri-arrow-drop-left-line"
+                                style="font-size:1.5rem;"></i></button>
+                        <button class="page-btn arr"><i class="ri-arrow-left-s-line"></i></button>
+                        <button class="page-btn active">1</button>
+                        <button class="page-btn">2</button>
+                        <button class="page-btn">3</button>
+                        <button class="page-btn">4</button>
+                        <button class="page-btn arr"><i class="ri-arrow-right-s-line"></i></button>
+                        <button class="page-btn arr"><i class="ri-arrow-drop-right-line"
+                                style="font-size:1.5rem;"></i></button>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Minimum Mock Footer Block from Screenshot -->
+    <footer class="footer-full" style="background:#fff; border-top:1px solid #eee;">
+        <div class="footer-container"
+            style="max-width:1300px; margin:0 auto; padding: 2rem 1.5rem; display:flex; justify-content:space-between; gap:2rem;">
+            <div style="flex:1;">
+                <div style="display:flex; align-items:center; gap:10px; margin-bottom:1rem;">
+                    <div class="logo-box" style="width:36px; height:36px; font-size:1.1rem; background:#d34628;">hs
+                    </div>
+                    <h4 style="margin:0; font-size:1.2rem; color:var(--text-dark);">Admission Sphere</h4>
+                </div>
+            </div>
+            <div style="flex:1;">
+                <h4 style="margin-bottom:1rem; font-weight:700;">Quick Links</h4>
+            </div>
+            <div style="flex:1;">
+                <h4 style="margin-bottom:1rem; font-weight:700;">Education Hub</h4>
+            </div>
+            <div style="flex:1;">
+                <h4 style="margin-bottom:1rem; font-weight:700;">Contact Us</h4>
+                <div style="color:var(--text-muted); font-size:0.9rem; display:flex; gap:0.5rem;"><i
+                        class="ri-map-pin-line text-primary"></i> Corporate Office</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            window.examCurrentPage = 1;
+            window.examItemsPerPage = 10;
+            window.allExams = [];
+
+            // Try Supabase first
+            async function loadExamsData() {
+                try {
+                    const { data, error } = await supabase.from('exams').select('*').order('exam_date', { ascending: true });
+                    if (!error && data && data.length > 0) {
+                        window.allExams = data.map(e => ({
+                            Title: e.name,
+                            Stream: e.stream || 'General',
+                            Level: e.exam_type || 'National',
+                            Status: 'Applications Open',
+                            ExamDate: e.exam_date ? new Date(e.exam_date).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}) : 'TBA',
+                            ApplyBy: e.registration_end_date ? new Date(e.registration_end_date).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}) : 'TBA',
+                            Body: e.conducting_body || 'NTA',
+                            Fee: e.registration_fee ? '₹' + Number(e.registration_fee).toLocaleString('en-IN') : '₹1,000'
+                        }));
+                        console.log('[AdmitSphere] Loaded exams from Supabase:', window.allExams.length);
+                        window.masterExams = window.allExams.slice();
+                        window.renderExams();
+                        return;
+                    }
+                } catch(e) { console.log('Supabase exams fetch failed, using CSV fallback'); }
+                
+                // CSV fallback
+                Papa.parse("data/simulated_exams.csv", {
+                    download: true, header: true,
+                    complete: function (results) {
+                        window.allExams = results.data.filter(i => i.Title);
+                        window.masterExams = window.allExams.slice();
+                        window.renderExams();
+                    }
+                });
+            }
+            loadExamsData();
+
+            window.changeExamsPerPage = function(val) {
+                window.examItemsPerPage = parseInt(val);
+                window.examCurrentPage = 1;
+                window.renderExams();
+            };
+
+            window.changeExamPage = function(page) {
+                const totalPages = Math.ceil(window.allExams.length / window.examItemsPerPage);
+                if (page >= 1 && page <= totalPages) {
+                    window.examCurrentPage = page;
+                    window.renderExams();
+                    
+                    const contentArea = document.querySelector('.colleges-content');
+                    if (contentArea) {
+                        window.scrollTo({ top: contentArea.offsetTop - 20, behavior: 'smooth' });
+                    } else {
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }
+                }
+            };
+
+            window.renderExams = function() {
+                const grid = document.getElementById('exams-grid');
+                if(!window.allExams.length) {
+                    grid.innerHTML = '<div style="padding:2rem;">No exams found.</div>';
+                    return;
+                }
+                
+                const totalItems = window.allExams.length;
+                const totalPages = Math.ceil(totalItems / window.examItemsPerPage);
+                
+                const startIdx = (window.examCurrentPage - 1) * window.examItemsPerPage;
+                const itemsToRender = window.allExams.slice(startIdx, startIdx + window.examItemsPerPage);
+                
+                let html = '';
+                itemsToRender.forEach(function(ex) {
+                    var statusColor = "var(--text-dark)";
+                    if(ex.Status === "Applications Open") statusColor = "#10b981";
+                    else if(ex.Status === "Upcoming") statusColor = "#3b82f6";
+                    
+                    var examUrl = 'exam-details.html?name=' + encodeURIComponent(ex.Title || '');
+                    
+                    html += '\
+                    <div class="exam-card-new">\
+                        <div class="ex-tags">\
+                            <span>' + (ex.Stream || 'General') + '</span>\
+                            <span>' + (ex.Level || 'National') + '</span>\
+                            <span style="font-weight:600; color:' + statusColor + ';">' + (ex.Status || 'Exam Completed') + '</span>\
+                        </div>\
+                        <h3 class="ex-title">' + ex.Title + '</h3>\
+                        <div class="ex-grid">\
+                            <div class="ex-col">\
+                                <i class="ri-calendar-line"></i>\
+                                <div class="ex-txt">\
+                                    <span class="lbl">Exam Date</span>\
+                                    <span class="val">' + (ex.ExamDate || 'TBA') + '</span>\
+                                </div>\
+                            </div>\
+                            <div class="ex-col">\
+                                <i class="ri-time-line"></i>\
+                                <div class="ex-txt">\
+                                    <span class="lbl">Apply By</span>\
+                                    <span class="val" style="color:#d34628;">' + (ex.ApplyBy || 'TBA') + '</span>\
+                                </div>\
+                            </div>\
+                            <div class="ex-col">\
+                                <i class="ri-file-text-line"></i>\
+                                <div class="ex-txt">\
+                                    <span class="lbl">Conducting Body</span>\
+                                    <span class="val">' + (ex.Body || 'N/A') + '</span>\
+                                </div>\
+                            </div>\
+                            <div class="ex-col" style="border:none;">\
+                                <div class="ex-txt">\
+                                    <span class="lbl">Application Fee</span>\
+                                    <span class="val">' + (ex.Fee || 'N/A') + '</span>\
+                                </div>\
+                            </div>\
+                        </div>\
+                        <a href="' + examUrl + '" class="btn-ex-view" style="margin-top:1rem;display:inline-flex;">View Details <i class="ri-arrow-right-line"></i></a>\
+                    </div>';
+                });
+                
+                grid.innerHTML = html;
+                
+                const endVis = Math.min(window.examCurrentPage * window.examItemsPerPage, totalItems);
+                
+                const resultsCountEl = document.getElementById('results-count');
+                const pagLabelEl = document.getElementById('pag-label');
+                if (resultsCountEl) resultsCountEl.innerText = `Showing ${startIdx + 1}-${endVis} of ${totalItems} exams`;
+                if (pagLabelEl) pagLabelEl.innerText = `Showing ${startIdx + 1} to ${endVis} of ${totalItems} results`;
+                
+                // Build Paginator
+                let pagHtml = `<button class="page-btn arr" onclick="window.changeExamPage(${window.examCurrentPage - 1})" ${window.examCurrentPage===1?'disabled':''}><i class="ri-arrow-left-s-line"></i></button>`;
+                
+                let startPage = Math.max(1, window.examCurrentPage - 2);
+                let endPage = Math.min(totalPages, window.examCurrentPage + 2);
+                
+                for(let i=startPage; i<=endPage; i++) {
+                    pagHtml += `<button class="page-btn ${i===window.examCurrentPage ? 'active' : ''}" onclick="window.changeExamPage(${i})">${i}</button>`;
+                }
+                
+                pagHtml += `<button class="page-btn arr" onclick="window.changeExamPage(${window.examCurrentPage + 1})" ${window.examCurrentPage===totalPages?'disabled':''}><i class="ri-arrow-right-s-line"></i></button>`;
+                
+                const pageCtrlsContainer = document.getElementById('pageCtrlsContainer');
+                if(pageCtrlsContainer) {
+                    pageCtrlsContainer.innerHTML = pagHtml;
+                } else {
+                    const ctrlDiv = document.querySelector('.page-ctrls');
+                    if (ctrlDiv) ctrlDiv.innerHTML = pagHtml;
+                }
+                
+                document.getElementById('pagination').style.display = 'flex';
+            };
+
+            // ===== FILTER LOGIC =====
+            window.masterExams = []; // unfiltered copy
+
+            window.applyFilters = function() {
+                var streamRadio = document.querySelector('input[name="st"]:checked');
+                var levelRadio = document.querySelector('input[name="lvl"]:checked');
+                var streamVal = streamRadio ? streamRadio.value : '';
+                var levelVal = levelRadio ? levelRadio.value : '';
+
+                var filtered = window.masterExams.filter(function(ex) {
+                    var matchStream = !streamVal || (ex.Stream && ex.Stream.toLowerCase().indexOf(streamVal.toLowerCase()) >= 0);
+                    var matchLevel = !levelVal || (ex.Level && ex.Level.toLowerCase().indexOf(levelVal.toLowerCase()) >= 0);
+                    return matchStream && matchLevel;
+                });
+
+                window.allExams = filtered;
+                window.examCurrentPage = 1;
+                window.renderExams();
+            };
+
+            window.clearFilters = function() {
+                var radios = document.querySelectorAll('input[name="st"], input[name="lvl"]');
+                radios.forEach(function(r) { r.checked = false; });
+                window.allExams = window.masterExams.slice();
+                window.examCurrentPage = 1;
+                window.renderExams();
+            };
+        });
+    </script>
+</body>
+</html>

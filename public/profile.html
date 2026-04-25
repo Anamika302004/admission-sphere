@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Profile - Admission Sphere</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/student.css">
+    <script src="https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+    <script src="js/supabase-config.js"></script>
+</head>
+<body>
+    <nav class="navbar" style="padding:1rem 0;background:white;border-bottom:1px solid #eee;">
+        <div class="nav-container" style="max-width:1500px;display:flex;align-items:center;justify-content:space-between;width:100%;">
+            <a href="index.html" class="nav-logo" style="display:inline-flex;flex-direction:column;align-items:center;">
+                <div class="logo-box" style="width:50px;height:50px;font-size:1.5rem;">as</div>
+            </a>
+            <div style="display:flex;align-items:center;gap:1.5rem;font-weight:500;">
+                <a href="dashboard.html" style="color:var(--text-dark);display:flex;align-items:center;gap:0.4rem;"><i class="ri-dashboard-line"></i> Dashboard</a>
+                <a href="#" id="signout-btn" style="color:var(--text-muted);display:flex;align-items:center;gap:0.4rem;"><i class="ri-logout-box-r-line"></i> Sign Out</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="student-header">
+        <h1 class="student-title" style="color:#64748b;font-weight:500;font-size:1.2rem;">Student Profile</h1>
+        <div style="display:flex;gap:1rem;">
+            <a href="dashboard.html" class="btn-outline-st"><i class="ri-line-chart-line"></i> Dashboard</a>
+            <a href="edit-profile.html" class="btn-primary-st"><i class="ri-edit-box-line"></i> Edit Profile</a>
+        </div>
+    </div>
+
+    <div class="student-layout layout-2-1">
+        <div>
+            <div class="st-panel">
+                <div class="st-panel-header"><i class="ri-user-line"></i> Personal Information</div>
+                <div id="personal-info"><div class="data-empty">Loading...</div></div>
+            </div>
+            <div class="st-panel">
+                <div class="st-panel-header"><i class="ri-map-pin-line"></i> Address</div>
+                <div id="address-info"><div class="data-empty">Loading...</div></div>
+            </div>
+            <div class="st-panel">
+                <div class="st-panel-header"><i class="ri-group-line"></i> Family Details</div>
+                <div id="family-info"><div class="data-empty">Loading...</div></div>
+            </div>
+        </div>
+        <div>
+            <div class="st-panel">
+                <div class="st-panel-header"><i class="ri-folder-info-line"></i> Documents</div>
+                <div id="docs-info"><div class="data-empty">Loading...</div></div>
+            </div>
+            <div class="st-panel">
+                <div class="st-panel-header"><i class="ri-file-list-3-line"></i> Applications</div>
+                <div id="apps-info"><div class="data-empty">Loading...</div></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+    async function initProfile() {
+        const session = await getSession();
+        if (!session) { window.location.href = 'signin.html'; return; }
+        const user = session.user;
+        const profile = await getUserProfile();
+
+        // Personal Info
+        const pi = document.getElementById('personal-info');
+        if (profile && profile.full_name) {
+            const fields = [
+                { icon: 'ri-user-line', label: 'Name', value: profile.full_name },
+                { icon: 'ri-mail-line', label: 'Email', value: profile.email },
+                { icon: 'ri-phone-line', label: 'Phone', value: profile.phone || 'Not added' },
+                { icon: 'ri-calendar-line', label: 'Date of Birth', value: profile.date_of_birth || 'Not added' },
+                { icon: 'ri-men-line', label: 'Gender', value: profile.gender || 'Not added' }
+            ];
+            pi.innerHTML = fields.map(f => `<div class="data-block" style="display:flex;align-items:center;gap:0.6rem;padding:0.6rem 0;border-bottom:1px solid #f1f5f9;"><i class="${f.icon} text-muted" style="width:20px;"></i><span style="color:var(--text-muted);font-size:0.85rem;min-width:100px;">${f.label}:</span><span style="font-weight:500;color:var(--text-dark);">${f.value}</span></div>`).join('');
+        } else {
+            pi.innerHTML = '<div class="data-empty" style="padding:1rem 0;text-align:left;">No personal details added. <a href="edit-profile.html" style="color:#d34628;">Add now →</a></div>';
+        }
+
+        // Address
+        const ai = document.getElementById('address-info');
+        if (profile && (profile.city || profile.state)) {
+            ai.innerHTML = `<div style="padding:0.8rem 0;color:var(--text-dark);">${profile.street_address || profile.address || ''}<br>${profile.city || ''}, ${profile.state || ''} ${profile.pincode || ''}</div>`;
+        } else {
+            ai.innerHTML = '<div class="data-empty" style="padding:1rem 0;text-align:left;">No address details added.</div>';
+        }
+
+        // Family
+        const fi = document.getElementById('family-info');
+        if (profile && (profile.father_name || profile.mother_name)) {
+            const famFields = [];
+            if (profile.father_name) famFields.push(`<div style="padding:0.5rem 0;"><span style="color:var(--text-muted);font-size:0.85rem;">Father:</span> <span style="font-weight:500;">${profile.father_name}</span></div>`);
+            if (profile.mother_name) famFields.push(`<div style="padding:0.5rem 0;"><span style="color:var(--text-muted);font-size:0.85rem;">Mother:</span> <span style="font-weight:500;">${profile.mother_name}</span></div>`);
+            if (profile.guardian_phone) famFields.push(`<div style="padding:0.5rem 0;"><span style="color:var(--text-muted);font-size:0.85rem;">Guardian Phone:</span> <span style="font-weight:500;">${profile.guardian_phone}</span></div>`);
+            fi.innerHTML = famFields.join('');
+        } else {
+            fi.innerHTML = '<div class="data-empty" style="padding:1rem 0;text-align:left;">No family details added.</div>';
+        }
+
+        // Documents
+        const di = document.getElementById('docs-info');
+        try {
+            const { data: docs } = await supabase.from('user_documents').select('*').eq('user_id', user.id);
+            if (docs && docs.length > 0) {
+                di.innerHTML = docs.map(d => `<div style="display:flex;align-items:center;gap:0.6rem;padding:0.6rem 0;border-bottom:1px solid #f1f5f9;"><i class="ri-checkbox-circle-fill" style="color:#16a34a;"></i><span style="font-weight:500;">${d.document_type.replace('_',' ').replace(/\b\w/g,l=>l.toUpperCase())}</span><span style="color:var(--text-muted);font-size:0.8rem;margin-left:auto;">${d.file_name}</span></div>`).join('');
+            } else {
+                di.innerHTML = '<div class="data-empty">No documents uploaded. <a href="dashboard.html" style="color:#d34628;">Upload from dashboard →</a></div>';
+            }
+        } catch(e) { di.innerHTML = '<div class="data-empty">No documents uploaded.</div>'; }
+
+        // Applications
+        const appi = document.getElementById('apps-info');
+        try {
+            const { data: apps } = await supabase.from('applications').select('*, colleges(name)').eq('user_id', user.id).order('created_at', { ascending: false }).limit(5);
+            if (apps && apps.length > 0) {
+                appi.innerHTML = apps.map(a => {
+                    const statusColors = { submitted:'#1d4ed8', draft:'#6b7280', shortlisted:'#92400e', selected:'#065f46', rejected:'#991b1b' };
+                    const sc = statusColors[a.application_status] || '#6b7280';
+                    return `<div style="display:flex;justify-content:space-between;align-items:center;padding:0.7rem 0;border-bottom:1px solid #f1f5f9;"><span style="font-weight:500;">${a.colleges?.name || 'College'}</span><span style="font-size:0.75rem;font-weight:600;color:${sc};background:${sc}15;padding:0.2rem 0.6rem;border-radius:12px;">${(a.application_status||'draft').toUpperCase()}</span></div>`;
+                }).join('');
+            } else {
+                appi.innerHTML = '<div class="data-empty">No applications yet. <a href="colleges.html" style="color:#d34628;">Browse colleges →</a></div>';
+            }
+        } catch(e) { appi.innerHTML = '<div class="data-empty">No applications yet.</div>'; }
+    }
+
+    document.getElementById('signout-btn').addEventListener('click', async (e) => {
+        e.preventDefault(); await supabase.auth.signOut(); localStorage.clear(); window.location.href = 'index.html';
+    });
+
+    document.addEventListener('DOMContentLoaded', initProfile);
+    </script>
+</body>
+</html>

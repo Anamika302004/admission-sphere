@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Courses - Admission Sphere</title>
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/colleges.css">
+    <style>
+        body { background: #fbfbfc; }
+        
+        .course-card-new {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            margin-bottom: 1.2rem;
+            transition: var(--transition);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+        }
+        
+        .course-card-new:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-3px);
+            border-color: rgba(211,70,40,0.2);
+        }
+
+        .cr-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .cr-tags {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .cr-tags span {
+            border: 1px solid var(--border-color);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            color: var(--text-dark);
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .btn-view {
+            background: var(--primary-color);
+            color: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: var(--transition);
+        }
+        
+        .btn-view:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .cr-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 0.8rem;
+        }
+
+        .cr-desc {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 1.5rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .cr-metrics {
+            display: flex;
+            gap: 3rem;
+            border-top: 1px solid #f3f4f6;
+            padding-top: 1rem;
+        }
+
+        .metric-block {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.6rem;
+        }
+
+        .metric-block i {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            margin-top: 2px;
+        }
+        
+        .metric-text {
+            display: flex;
+            flex-direction: column;
+        }
+        .metric-text span.label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 2px;
+        }
+        .metric-text span.value {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        /* Pagination Styles */
+        .pagination-area {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .page-ctrls {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .page-btn {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: white;
+            border: 1px solid var(--border-color);
+            color: var(--text-dark);
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+        .page-btn:hover { background: var(--bg-light); border-color:#ccc; }
+        .page-btn.active { background: var(--primary-color); color: white; border-color:var(--primary-color); }
+        .page-btn.arr { border: transparent; background: transparent; }
+        
+        .per-page-sel {
+            padding: 0.3rem 0.5rem;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            background: white;
+            font-family: inherit;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <div class="logo-box">as</div>
+                <div style="display:flex; flex-direction:column; margin-left:10px;">
+                    <span style="font-weight:700; color:var(--text-dark); line-height:1; font-size:1.1rem;">Admission Sphere</span>
+                    <span style="font-size:0.75rem; color:var(--text-muted); line-height:1; margin-top:0.2rem;">gateway to higher education</span>
+                </div>
+            </a>
+            <div class="nav-links">
+                <a href="colleges.html" class="nav-link">Colleges</a>
+                <a href="courses.html" class="nav-link text-primary">Courses</a>
+                <a href="exams.html" class="nav-link">Exams</a>
+            </div>
+            <div class="nav-search">
+                <i class="ri-search-line search-icon"></i>
+                <input type="text" placeholder="Search colleges, courses, exams...">
+                <button class="search-btn">Search</button>
+            </div>
+            <div class="nav-actions">
+                <a href="dashboard.html" class="nav-signin" style="display:flex; align-items:center; gap:0.4rem;"><i class="ri-user-line"></i> Profile</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header (Courses) -->
+    <div class="page-header-soft">
+        <h1 class="page-header-title">
+            Explore <span class="text-primary">Courses</span>
+        </h1>
+        <p class="page-header-desc">
+            Discover thousands of degree programs, diplomas, and certifications tailored to your career goals.
+        </p>
+    </div>
+
+    <!-- Main Layout -->
+    <div class="colleges-layout" style="padding-top: 3rem;">
+        
+        <!-- Sidebar -->
+        <aside class="colleges-sidebar">
+            <h3 style="font-size:1.2rem; display:flex; align-items:center; gap:0.5rem; margin-bottom:1.5rem;">
+                <i class="ri-filter-3-line text-primary"></i> Filters
+            </h3>
+
+            <!-- Stream Filter -->
+            <div class="filter-box" style="background:white; border:1px solid var(--border-color); margin-bottom:1rem;">
+                <div style="display:flex; justify-content:space-between; align-items:center; cursor:pointer; margin-bottom:1rem;">
+                    <span style="font-weight:600; display:flex; align-items:center; gap:0.5rem;"><span style="color:var(--primary-color);">●</span> Stream</span>
+                    <i class="ri-arrow-up-s-line"></i>
+                </div>
+                <div class="sidebar-search">
+                    <i class="ri-search-line"></i>
+                    <input type="text" placeholder="Search streams...">
+                </div>
+                
+                <div class="filter-list" style="max-height: 160px; overflow-y:auto;">
+                    <label class="custom-radio"><input type="radio" name="st" value="All" checked onchange="applyFilters()"><span class="radio-mark"></span> All Streams</label>
+                    <label class="custom-radio"><input type="radio" name="st" value="Engineering" onchange="applyFilters()"><span class="radio-mark"></span> Engineering</label>
+                    <label class="custom-radio"><input type="radio" name="st" value="Management" onchange="applyFilters()"><span class="radio-mark"></span> Management</label>
+                    <label class="custom-radio"><input type="radio" name="st" value="Science" onchange="applyFilters()"><span class="radio-mark"></span> Science</label>
+                    <label class="custom-radio"><input type="radio" name="st" value="Medical" onchange="applyFilters()"><span class="radio-mark"></span> Medical</label>
+                    <label class="custom-radio"><input type="radio" name="st" value="Arts" onchange="applyFilters()"><span class="radio-mark"></span> Arts</label>
+                    <label class="custom-radio"><input type="radio" name="st" value="Design" onchange="applyFilters()"><span class="radio-mark"></span> Design</label>
+                </div>
+            </div>
+
+            <!-- Degree Type Filter -->
+            <div class="filter-box" style="background:white; border:1px solid var(--border-color); margin-bottom:1rem;">
+                <div style="display:flex; justify-content:space-between; align-items:center; cursor:pointer; margin-bottom:1rem;">
+                    <span style="font-weight:600; display:flex; align-items:center; gap:0.5rem;"><span style="color:#10b981;">●</span> Degree Type</span>
+                    <i class="ri-arrow-up-s-line"></i>
+                </div>
+                <div class="sidebar-search">
+                    <i class="ri-search-line"></i>
+                    <input type="text" placeholder="Search degree types...">
+                </div>
+                
+                <div class="filter-list">
+                    <label class="custom-radio"><input type="radio" name="dt" value="All" checked onchange="applyFilters()"><span class="radio-mark" style="border-color:#10b981;"></span> All Degrees</label>
+                    <label class="custom-radio"><input type="radio" name="dt" value="Postgraduate" onchange="applyFilters()"><span class="radio-mark" style="border-color:#10b981;"></span> Postgraduate</label>
+                    <label class="custom-radio"><input type="radio" name="dt" value="Undergraduate" onchange="applyFilters()"><span class="radio-mark" style="border-color:#10b981;"></span> Undergraduate</label>
+                    <label class="custom-radio"><input type="radio" name="dt" value="Diploma" onchange="applyFilters()"><span class="radio-mark" style="border-color:#10b981;"></span> Diploma</label>
+                    <label class="custom-radio"><input type="radio" name="dt" value="Doctorate" onchange="applyFilters()"><span class="radio-mark" style="border-color:#10b981;"></span> Doctorate</label>
+                    <label class="custom-radio"><input type="radio" name="dt" value="Certification" onchange="applyFilters()"><span class="radio-mark" style="border-color:#10b981;"></span> Certification</label>
+                </div>
+            </div>
+
+            <!-- Mode of Study Filter -->
+            <div class="filter-box" style="background:white; border:1px solid var(--border-color);">
+                <div style="display:flex; justify-content:space-between; align-items:center; cursor:pointer; margin-bottom:1rem;">
+                    <span style="font-weight:600; display:flex; align-items:center; gap:0.5rem;"><span style="color:#3b82f6;">●</span> Mode of Study</span>
+                    <i class="ri-arrow-up-s-line"></i>
+                </div>
+                <div class="filter-list">
+                    <label class="custom-radio"><input type="radio" name="ms" value="All" checked onchange="applyFilters()"><span class="radio-mark" style="border-color:#3b82f6;"></span> All Modes</label>
+                    <label class="custom-radio"><input type="radio" name="ms" value="Offline" onchange="applyFilters()"><span class="radio-mark" style="border-color:#3b82f6;"></span> <i class="ri-building-line text-muted" style="margin-right:4px;"></i> Offline</label>
+                    <label class="custom-radio"><input type="radio" name="ms" value="Online" onchange="applyFilters()"><span class="radio-mark" style="border-color:#3b82f6;"></span> <i class="ri-computer-line text-muted" style="margin-right:4px;"></i> Online</label>
+                </div>
+            </div>
+
+        </aside>
+
+        <!-- Right Content -->
+        <main class="colleges-content">
+            <p style="color:var(--text-muted); margin-bottom:1.5rem; font-size:1rem;" id="results-count">Showing 1-10 of 649 courses</p>
+            
+            <div id="courses-grid">
+                <!-- Data injected via PapaParse here -->
+                <div style="padding: 2rem; text-align:center; color: var(--text-muted);">
+                    <i class="ri-loader-4-line ri-spin" style="font-size:2rem; display:block; margin-bottom:1rem;"></i>
+                    Loading dataset from simulated_courses.csv...
+                </div>
+            </div>
+
+            <!-- Pagination Bar -->
+            <div class="pagination-area" style="display:none;" id="pagination">
+                <div style="color:var(--text-muted); font-size:0.9rem;" id="pag-label">Showing 1 to 10 of 649 results</div>
+                <div style="display:flex; align-items:center; gap:1.5rem;">
+                    <div style="color:var(--text-muted); font-size:0.9rem; display:flex; align-items:center; gap:0.5rem;">
+                        Per page: 
+                        <select class="per-page-sel">
+                            <option>10</option><option>20</option><option>50</option>
+                        </select>
+                    </div>
+                    <div class="page-ctrls" id="pagination-controls">
+                        <!-- Dynamic Pagination Controls -->
+                    </div>
+                </div>
+            </div>
+            
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+    <script>
+        window.allCourseData = [];
+        window.courseData = [];
+        window.currentPage = 1;
+        window.itemsPerPage = 10;
+        
+        window.applyFilters = function() {
+            let filtered = window.allCourseData;
+            
+            // Get selected Stream
+            const selectedStream = document.querySelector('input[name="st"]:checked')?.value;
+            if (selectedStream && selectedStream !== 'All') {
+                filtered = filtered.filter(c => c.Stream === selectedStream);
+            }
+
+            // Get selected Degree Type
+            const selectedDegree = document.querySelector('input[name="dt"]:checked')?.value;
+            if (selectedDegree && selectedDegree !== 'All') {
+                filtered = filtered.filter(c => c.Degree_Type === selectedDegree);
+            }
+
+            // Get selected Mode
+            const selectedMode = document.querySelector('input[name="ms"]:checked')?.value;
+            if (selectedMode && selectedMode !== 'All') {
+                filtered = filtered.filter(c => c.Mode === selectedMode);
+            }
+
+            window.courseData = filtered;
+            window.currentPage = 1;
+            renderPage();
+        }
+        
+        window.changePerPage = function(val) {
+            window.itemsPerPage = parseInt(val);
+            window.currentPage = 1;
+            renderPage();
+        }
+
+        window.goToPage = function(page) {
+            window.currentPage = page;
+            renderPage();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderPage() {
+            const grid = document.getElementById('courses-grid');
+            let html = '';
+            
+            const startIdx = (window.currentPage - 1) * window.itemsPerPage;
+            const endIdx = startIdx + window.itemsPerPage;
+            const itemsToRender = window.courseData.slice(startIdx, endIdx);
+
+            itemsToRender.forEach(course => {
+                let modeIcon = course.Mode === 'Online' ? '<i class="ri-computer-line"></i>' : '<i class="ri-building-line"></i>';
+                
+                const safeTitle = encodeURIComponent((course.Title||'').replace(/'/g, "\\'"));
+                const safeStream = encodeURIComponent(course.Stream||'');
+                const safeDegree = encodeURIComponent(course.Degree_Type||'');
+                const safeDuration = encodeURIComponent(course.Duration||'');
+                const safeFee = encodeURIComponent(course.Fee||'');
+                const safeDesc = encodeURIComponent((course.Description||'').replace(/'/g, "\\'"));
+                const safeMode = encodeURIComponent(course.Mode||'');
+
+                html += `
+                <div class="course-card-new">
+                    <div class="cr-top">
+                        <div class="cr-tags">
+                            <span>${course.Stream}</span>
+                            <span>${course.Degree_Type}</span>
+                            <span>${modeIcon} ${course.Mode}</span>
+                        </div>
+                        <button class="btn-view" onclick="window.location.href='course-details.html?title=' + '${safeTitle}' + '&stream=' + '${safeStream}' + '&degree=' + '${safeDegree}' + '&duration=' + '${safeDuration}' + '&fee=' + '${safeFee}' + '&desc=' + '${safeDesc}' + '&mode=' + '${safeMode}'">View Details <i class="ri-arrow-right-line"></i></button>
+                    </div>
+                    <h3 class="cr-title">${course.Title}</h3>
+                    <p class="cr-desc">${course.Description}</p>
+                    <div class="cr-metrics">
+                        <div class="metric-block">
+                            <i class="ri-time-line"></i>
+                            <div class="metric-text">
+                                <span class="label">Duration</span>
+                                <span class="value">${course.Duration}</span>
+                            </div>
+                        </div>
+                        <div class="metric-block">
+                            <i class="ri-book-read-line"></i>
+                            <div class="metric-text">
+                                <span class="label">Fee Range</span>
+                                <span class="value">${course.Fee}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>`;
+            });
+
+            grid.innerHTML = html;
+            
+            const totalItems = window.courseData.length;
+            const tPages = Math.ceil(totalItems / window.itemsPerPage);
+            
+            let realStart = totalItems === 0 ? 0 : startIdx + 1;
+            let realEnd = Math.min(startIdx + window.itemsPerPage, totalItems);
+            
+            document.getElementById('results-count').innerText = `Showing ${realStart}-${realEnd} of ${totalItems} courses`;
+            document.getElementById('pag-label').innerText = `Showing ${realStart} to ${realEnd} of ${totalItems} results`;
+            
+            // Build pagination HTML safely
+            let pagHtml = '';
+            
+            if (window.currentPage > 1) {
+                pagHtml += `<button class="page-btn arr" onclick="window.goToPage(1)"><i class="ri-arrow-drop-left-line" style="font-size:1.5rem;"></i></button>`;
+                pagHtml += `<button class="page-btn arr" onclick="window.goToPage(${window.currentPage - 1})"><i class="ri-arrow-left-s-line"></i></button>`;
+            }
+            
+            let startP = Math.max(1, window.currentPage - 2);
+            let endP = Math.min(tPages, window.currentPage + 2);
+            
+            for(let i=startP; i<=endP; i++) {
+                if (i === window.currentPage) {
+                    pagHtml += `<button class="page-btn active">${i}</button>`;
+                } else {
+                    pagHtml += `<button class="page-btn" onclick="window.goToPage(${i})">${i}</button>`;
+                }
+            }
+            
+            if (window.currentPage < tPages) {
+                pagHtml += `<button class="page-btn arr" onclick="window.goToPage(${window.currentPage + 1})"><i class="ri-arrow-right-s-line"></i></button>`;
+                pagHtml += `<button class="page-btn arr" onclick="window.goToPage(${tPages})"><i class="ri-arrow-drop-right-line" style="font-size:1.5rem;"></i></button>`;
+            }
+            
+            document.getElementById('pagination-controls').innerHTML = pagHtml;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Setup per-page listener natively
+            document.querySelector('.per-page-sel').addEventListener('change', (e) => {
+                window.changePerPage(e.target.value);
+            });
+
+            Papa.parse("data/simulated_courses.csv", {
+                download: true,
+                header: true,
+                complete: function(results) {
+                    window.allCourseData = results.data.filter(i => i.Title);
+                    window.courseData = window.allCourseData;
+                    document.getElementById('pagination').style.display = 'flex';
+                    renderPage();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

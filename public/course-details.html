@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Details - Admission Sphere</title>
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/student.css">
+    <style>
+        .cd-hero-container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            border-radius: 16px;
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap; /* responsive */
+        }
+        
+        .cd-hero-left {
+            flex: 1.5;
+        }
+
+        .cd-hero-right {
+            flex: 0.8;
+        }
+        
+        .course-info-panel {
+            background:#f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius:12px;
+            padding:2rem;
+        }
+
+        .info-row {
+            display: flex;
+            align-items:flex-start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .info-row:last-child { margin-bottom: 0; }
+        
+        .info-icon {
+            color: var(--text-muted);
+            font-size: 1.25rem;
+            margin-top: 2px;
+        }
+
+        .info-body span.lbl { display:block; font-size:0.8rem; color:var(--text-muted); margin-bottom:2px; }
+        .info-body span.val { display:block; font-weight:700; color:var(--text-dark); font-size:1.05rem; }
+
+        .cd-title-box {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .cd-title h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+        }
+
+        .cr-desc {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 2rem;
+            background: #f1f5f9;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+            overflow-x: auto;
+        }
+
+        .nav-tabs a {
+            padding: 0.8rem 1rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            border-radius: 6px;
+            transition: var(--transition);
+        }
+
+        .nav-tabs a:hover { color: var(--primary-color); }
+        .nav-tabs a.active { background: white; color: var(--text-dark); box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+
+        .dt-pill {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            background: #f1f5f9;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-right: 0.5rem;
+            margin-bottom: 0.8rem;
+            border: 1px solid #e2e8f0;
+        }
+
+        .highlight-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+        
+        .highlight-card {
+            border: 1px solid var(--border-color);
+            padding: 1.5rem;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .highlight-card-icon { font-size:1.5rem; color:#d34628; }
+    </style>
+</head>
+<body style="background: #fcfcfc;">
+
+    <!-- Top Nav Minimal -->
+    <nav class="navbar" style="padding: 1rem 0; background: white; border-bottom:1px solid #eee;">
+        <div class="nav-container" style="max-width: 1500px; display:flex; align-items:center; width:100%;">
+            <a href="index.html" class="nav-logo" style="display:inline-flex; align-items:center; gap:0.5rem; margin-right:2rem;">
+                <div class="logo-box" style="width:36px; height:36px; font-size:1.1rem; background:#d34628;">as</div>
+                <span style="font-weight:600; color:var(--text-dark); font-size:1.1rem;">Admission Sphere</span>
+            </a>
+            <a href="courses.html" style="color:var(--text-dark); display:flex; align-items:center; gap:0.4rem; font-weight:600; font-size:0.95rem;">
+                <i class="ri-arrow-left-line"></i> Back to Courses
+            </a>
+            <div style="margin-left:auto; display:flex; gap:1.5rem;">
+                <a href="index.html" style="color:var(--text-dark); display:flex; align-items:center; gap:0.4rem; font-weight:500;"><i class="ri-logout-box-r-line"></i> Sign Out</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Master Container -->
+    <div style="max-width: 1400px; margin: 0 auto; padding: 0 1.5rem;">
+        
+        <!-- Hero Section -->
+        <div class="cd-hero-container">
+            <div class="cd-hero-left">
+                <span class="dt-pill" id="dyn-stream">Management</span>
+                <div class="cd-title-box">
+                    <div class="cd-title">
+                        <h1 id="dyn-title">AI for HR and Talent Management</h1>
+                        <div id="dyn-degree" style="font-size: 1.1rem; color: var(--text-muted); font-weight: 500;">Certification Program</div>
+                    </div>
+                </div>
+
+                <p class="cr-desc" id="dyn-desc">
+                    This program focuses on the use of artificial intelligence in human resource management and talent analytics. Learners gain insights into AI-driven recruitment, workforce planning, performance management, and employee engagement. The course emphasizes ethical AI usage and data-driven HR decision-making. It is ideal for HR professionals seeking to modernize HR practices using intelligent technologies.
+                </p>
+                
+                <div style="display:flex; gap:1rem; margin-top:2rem;">
+                    <a href="#" id="btn-check-colleges" class="btn-primary-st" style="font-size: 1.05rem;"><i class="ri-file-search-line"></i> Check Colleges Offering This</a>
+                </div>
+            </div>
+
+            <div class="cd-hero-right">
+                <div class="course-info-panel">
+                    <h3 style="font-size:1.2rem; font-weight:700; color:var(--text-dark); margin-bottom:1.5rem;">Course Information</h3>
+                    
+                    <div class="info-row">
+                        <i class="ri-graduation-cap-line info-icon"></i>
+                        <div class="info-body">
+                            <span class="lbl">Degree Type</span>
+                            <span class="val" id="inf-degree">Certification</span>
+                        </div>
+                    </div>
+
+                    <div class="info-row">
+                        <i class="ri-time-line info-icon"></i>
+                        <div class="info-body">
+                            <span class="lbl">Duration</span>
+                            <span class="val" id="inf-dur">0.6 years</span>
+                        </div>
+                    </div>
+
+                    <div class="info-row">
+                        <i class="ri-bank-card-line info-icon"></i>
+                        <div class="info-body">
+                            <span class="lbl">Fee Range</span>
+                            <span class="val" id="inf-fee">₹0.5-1.4 Lakhs</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="nav-tabs">
+            <a href="#" class="tab-link active" data-target="tab-overview">Overview</a>
+            <a href="#" class="tab-link" data-target="tab-eligibility">Eligibility</a>
+            <a href="#" class="tab-link" data-target="tab-syllabus">Syllabus</a>
+            <a href="#" class="tab-link" data-target="tab-career">Career Scope</a>
+        </div>
+
+        <!-- Tab: Overview -->
+        <div id="tab-overview" class="tab-content" style="display:block;">
+            <div class="st-panel" style="padding: 2.5rem; margin-bottom: 2rem;">
+                <h3 style="font-size:1.2rem; color:var(--text-dark); margin-bottom:1rem;" id="about-heading">About AI for HR and Talent Management</h3>
+                <p style="color:var(--text-muted); font-size:0.95rem; line-height:1.7; margin-bottom:2.5rem;" id="about-desc">
+                    This program focuses on the use of artificial intelligence in human resource management and talent analytics. Learners gain insights into AI-driven recruitment, workforce planning, performance management, and employee engagement. The course emphasizes ethical AI usage and data-driven HR decision-making. It is ideal for HR professionals seeking to modernize HR practices using intelligent technologies.
+                </p>
+            </div>
+
+            <div class="st-panel" style="padding: 2.5rem; margin-bottom: 4rem;">
+                <h3 style="font-size:1.2rem; color:var(--text-dark); margin-bottom:1rem;">Program Highlights</h3>
+                <div class="highlight-grid">
+                    <div class="highlight-card">
+                        <i class="ri-graduation-cap-line highlight-card-icon"></i>
+                        <div>
+                            <div style="font-weight:700; color:var(--text-dark); font-size:1rem;">Comprehensive Curriculum</div>
+                            <div style="font-size:0.85rem; color:var(--text-muted);">Industry-relevant course structure</div>
+                        </div>
+                    </div>
+                    <div class="highlight-card">
+                        <i class="ri-suitcase-line highlight-card-icon" style="color:#dcfce7; background:#16a34a; -webkit-background-clip: text; -webkit-text-fill-color: transparent;"></i>
+                        <div>
+                            <div style="font-weight:700; color:var(--text-dark); font-size:1rem;">Practical Training</div>
+                            <div style="font-size:0.85rem; color:var(--text-muted);">Hands-on experience and internships</div>
+                        </div>
+                    </div>
+                    <div class="highlight-card">
+                        <i class="ri-bookmark-star-line highlight-card-icon" style="color:#eab308;"></i>
+                        <div>
+                            <div style="font-weight:700; color:var(--text-dark); font-size:1rem;">Expert Faculty</div>
+                            <div style="font-size:0.85rem; color:var(--text-muted);">Learn from leading industry experts</div>
+                        </div>
+                    </div>
+                    <div class="highlight-card">
+                        <i class="ri-bar-chart-box-line highlight-card-icon" style="color:#3b82f6;"></i>
+                        <div>
+                            <div style="font-weight:700; color:var(--text-dark); font-size:1rem;">Career Growth</div>
+                            <div style="font-size:0.85rem; color:var(--text-muted);">High placement and earning potential</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab: Eligibility -->
+        <div id="tab-eligibility" class="tab-content" style="display:none;">
+            <div class="st-panel" style="padding: 2.5rem; margin-bottom: 4rem;">
+                <h3 style="font-size:1.2rem; color:var(--text-dark); margin-bottom:1.5rem;"><i class="ri-check-double-line text-primary"></i> Eligibility Criteria</h3>
+                <ul style="color:var(--text-muted); font-size:0.95rem; line-height:1.8; list-style-type: none; margin-left:0;">
+                    <li style="margin-bottom:0.8rem; display:flex; gap:0.5rem;"><i class="ri-checkbox-circle-fill text-primary" style="margin-top:2px;"></i> Candidates must have completed their previous secondary/higher secondary or bachelor's education from a recognized board/university.</li>
+                    <li style="margin-bottom:0.8rem; display:flex; gap:0.5rem;"><i class="ri-checkbox-circle-fill text-primary" style="margin-top:2px;"></i> A minimum aggregate score of 50% (45% for reserved categories) is generally required for admission.</li>
+                    <li style="margin-bottom:0.8rem; display:flex; gap:0.5rem;"><i class="ri-checkbox-circle-fill text-primary" style="margin-top:2px;"></i> Applicants looking for postgraduate courses must possess a valid bachelor's degree in the relevant stream.</li>
+                    <li style="margin-bottom:0.8rem; display:flex; gap:0.5rem;"><i class="ri-checkbox-circle-fill text-primary" style="margin-top:2px;"></i> Depending on the institution, a valid entrance exam score (e.g., JEE, NEET, CAT, or state-level exams) may be mandatory.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Tab: Syllabus -->
+        <div id="tab-syllabus" class="tab-content" style="display:none;">
+            <div class="st-panel" style="padding: 2.5rem; margin-bottom: 4rem;">
+                <h3 style="font-size:1.2rem; color:var(--text-dark); margin-bottom:1.5rem;"><i class="ri-book-open-line text-primary"></i> Core Syllabus Structure</h3>
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:1rem;">
+                    <div style="background:#f8fafc; padding:1.2rem; border-radius:8px; border:1px solid #e2e8f0;">
+                        <div style="font-weight:600; color:var(--text-dark); margin-bottom:0.8rem;">Semester 1-2 (Foundation)</div>
+                        <ul style="color:var(--text-muted); font-size:0.85rem; line-height:1.6; padding-left:1.2rem;">
+                            <li style="margin-bottom:0.4rem;">Introduction to Core Concepts</li>
+                            <li style="margin-bottom:0.4rem;">Applied Mathematics / Statistics</li>
+                            <li style="margin-bottom:0.4rem;">Communication & Soft Skills</li>
+                        </ul>
+                    </div>
+                    <div style="background:#f8fafc; padding:1.2rem; border-radius:8px; border:1px solid #e2e8f0;">
+                        <div style="font-weight:600; color:var(--text-dark); margin-bottom:0.8rem;">Semester 3-4 (Intermediate)</div>
+                        <ul style="color:var(--text-muted); font-size:0.85rem; line-height:1.6; padding-left:1.2rem;">
+                            <li style="margin-bottom:0.4rem;">Advanced Subject Theory</li>
+                            <li style="margin-bottom:0.4rem;">Practical Laboratory / Workshop</li>
+                            <li style="margin-bottom:0.4rem;">Domain-specific Electives</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab: Career Scope -->
+        <div id="tab-career" class="tab-content" style="display:none;">
+            <div class="st-panel" style="padding: 2.5rem; margin-bottom: 4rem;">
+                <h3 style="font-size:1.2rem; color:var(--text-dark); margin-bottom:1.5rem;"><i class="ri-rocket-line text-primary"></i> Career Opportunities</h3>
+                <p style="color:var(--text-muted); font-size:0.95rem; line-height:1.7; margin-bottom:1.5rem;">
+                    Graduates of this program have excellent prospects across a multitude of top-tier sectors. With the rising global demand for skilled professionals, learners can secure lucrative packages and rapid promotions in their respective fields.
+                </p>
+                <div style="display:flex; flex-wrap:wrap; gap:0.8rem;">
+                    <span class="dt-pill" style="margin:0;"><i class="ri-building-4-line"></i> Corporate Sector</span>
+                    <span class="dt-pill" style="margin:0;"><i class="ri-government-line"></i> Government Jobs</span>
+                    <span class="dt-pill" style="margin:0;"><i class="ri-microscope-line"></i> Research & Development</span>
+                    <span class="dt-pill" style="margin:0;"><i class="ri-earth-line"></i> International Placements</span>
+                </div>
+            </div>
+        </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const title = params.get('title');
+            const stream = params.get('stream');
+            const degree = params.get('degree');
+            const duration = params.get('duration');
+            const fee = params.get('fee');
+            const desc = params.get('desc');
+            const mode = params.get('mode');
+
+            if (title) {
+                document.getElementById('dyn-title').innerText = title;
+                document.getElementById('about-heading').innerText = `About ${title}`;
+                document.title = `${title} Details - Admission Sphere`;
+                
+                // Link 'Check Colleges' reliably to the colleges dashboard search state
+                const link = document.getElementById('btn-check-colleges');
+                if(link) {
+                    link.href = 'colleges.html?search=' + encodeURIComponent(title);
+                }
+            }
+            if (stream) document.getElementById('dyn-stream').innerText = stream;
+            if (degree) {
+                document.getElementById('dyn-degree').innerText = `${degree} Program`;
+                document.getElementById('inf-degree').innerText = degree;
+            }
+            if (duration) document.getElementById('inf-dur').innerText = duration;
+            if (fee) document.getElementById('inf-fee').innerText = fee;
+            if (desc) {
+                document.getElementById('dyn-desc').innerText = desc;
+                document.getElementById('about-desc').innerText = desc;
+            }
+
+            // Interactive Tab System
+            const links = document.querySelectorAll('.tab-link');
+            const contents = document.querySelectorAll('.tab-content');
+
+            links.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    
+                    // Clear state
+                    links.forEach(l => l.classList.remove('active'));
+                    contents.forEach(c => c.style.display = 'none');
+                    
+                    // Add state
+                    link.classList.add('active');
+                    const targetId = link.getAttribute('data-target');
+                    const targetEl = document.getElementById(targetId);
+                    if(targetEl) {
+                        targetEl.style.display = 'block';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

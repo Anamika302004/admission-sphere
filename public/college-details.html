@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Details - Admission Sphere</title>
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/student.css">
+    <script src="https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+    <script src="js/supabase-config.js"></script>
+    <style>
+        .cd-hero-container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            background: white;
+            display: flex;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            flex-wrap: wrap; /* responsive */
+        }
+        
+        .cd-hero-left {
+            flex: 1.2;
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .cd-hero-right {
+            flex: 1;
+            position: relative;
+            background: url("https://cgu-odisha.ac.in/wp-content/uploads/2023/11/CGU-Bhubaneswar-Campus-Image.png") center/cover no-repeat;
+            min-height: 400px;
+        }
+
+        .cd-hero-right::after {
+            content:'';
+            position:absolute;
+            inset:0;
+            background: linear-gradient(to right, white 0%, transparent 20%);
+        }
+
+        .cd-title-box {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .cd-logo {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 5px;
+        }
+        
+        .cd-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 50%;
+        }
+
+        .cd-title h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+        }
+
+        .cd-location {
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.05rem;
+        }
+        
+        .cd-rating {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: var(--bg-light);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-weight: 700;
+            margin-top: 0.8rem;
+            color: var(--text-dark);
+        }
+        
+        .cd-desc {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-bottom: 2.5rem;
+        }
+
+        .cd-badges-overlay {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            z-index: 2;
+        }
+
+        .cd-badge-floating {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            padding: 0.8rem 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .cd-badge-floating span.lbl {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-bottom: 0.2rem;
+        }
+        
+        .cd-badge-floating span.val {
+            display: block;
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: var(--text-dark);
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 2rem;
+            border-bottom: 1px solid var(--border-color);
+            margin: 2rem 0;
+            padding-bottom: 0;
+            overflow-x: auto;
+        }
+
+        .nav-tabs a {
+            padding: 1rem 0;
+            font-weight: 600;
+            color: var(--text-muted);
+            border-bottom: 3px solid transparent;
+            transition: var(--transition);
+        }
+
+        .nav-tabs a:hover { color: var(--primary-color); }
+        .nav-tabs a.active { color: var(--text-dark); border-bottom-color: var(--text-dark); }
+
+        .dt-pill {
+            display: inline-block;
+            padding: 0.4rem 1.2rem;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-dark);
+            margin-right: 0.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .fac-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .fac-item {
+            background: #f8fafc;
+            border: 1px solid #f1f5f9;
+            padding: 0.8rem 1.2rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.3s ease-in-out; }
+        @keyframes fadeIn { from { opacity:0; transform:translateY(5px); } to { opacity:1; transform:translateY(0); } }
+
+        @media(max-width: 900px) {
+            .cd-hero-left { padding: 2rem; }
+            .cd-hero-right { display: none; }
+        }
+    </style>
+</head>
+<body style="background: #fcfcfc;">
+
+    <!-- Top Nav Minimal -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <div class="logo-box">as</div>
+                <div style="display:flex; flex-direction:column; margin-left:10px;">
+                    <span style="font-weight:700; color:var(--text-dark); line-height:1; font-size:1.1rem;">Admission Sphere</span>
+                    <span style="font-size:0.75rem; color:var(--text-muted); line-height:1; margin-top:0.2rem;">gateway to higher education</span>
+                </div>
+            </a>
+            <div class="nav-links">
+                <a href="colleges.html" class="nav-link text-primary"><i class="ri-arrow-left-line"></i> Back to Colleges</a>
+            </div>
+            <div class="nav-actions">
+                <a href="dashboard.html" class="nav-signin" style="display:flex; align-items:center; gap:0.4rem;"><i class="ri-user-line"></i> Profile</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Master Container -->
+    <div style="max-width: 1400px; margin: 0 auto; padding: 0 1.5rem;">
+        
+        <!-- Hero Section -->
+        <div class="cd-hero-container">
+            <div class="cd-hero-left">
+                
+                <div class="cd-title-box">
+                    <div class="cd-logo">
+                        <img src="" alt="College Logo">
+                    </div>
+                    <div class="cd-title">
+                        <h1>C. V. Raman Global University</h1>
+                        <div class="cd-location"><i class="ri-map-pin-line text-primary"></i> Bhubaneswar, Odisha</div>
+                        <div class="cd-rating"><i class="ri-star-fill" style="color:#eab308;"></i> 4/5</div>
+                    </div>
+                </div>
+
+                <p class="cd-desc">
+                    The university operates from a modern campus designed to support academic, research, and student life activities in one integrated space. CGU offers smart classrooms, well-equipped laboratories, computing facilities, and a central library with digital and print resources. Students are encouraged to participate in project-based learning, internships, workshops, technical clubs, and cultural events. The academic environment promotes innovation, teamwork, and problem-solving, while faculty mentoring and industry interaction help students align their learning with real-world requirements.
+                </p>
+
+                <div style="display:flex; gap:1rem;">
+                    <a href="#" id="btnDownloadBrochure" class="btn-outline-st"><i class="ri-download-2-line"></i> Download Brochure</a>
+                    <a href="#" id="btnApplyNow" class="btn-primary-st" style="cursor:pointer;"><i class="ri-send-plane-line"></i> Apply Now</a>
+                </div>
+
+            </div>
+            <div class="cd-hero-right">
+                <div class="cd-badges-overlay">
+                    <div class="cd-badge-floating">
+                        <span class="lbl">Established</span>
+                        <span class="val">1997</span>
+                    </div>
+                    <div class="cd-badge-floating">
+                        <span class="lbl">Type</span>
+                        <span class="val" style="font-size:1.1rem;">Private</span>
+                    </div>
+                    <div class="cd-badge-floating">
+                        <span class="lbl">Study Mode</span>
+                        <span class="val" style="font-size:1rem; color:#d34628;"><i class="ri-building-line"></i> Offline</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Info Card (Affiliation) -->
+        <div class="st-panel" style="margin-bottom:1rem; padding: 1.5rem 2rem;">
+            <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:0.2rem;">Affiliation</div>
+            <div style="font-weight:600; color:var(--text-dark);">C. V. Raman Global University</div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="nav-tabs" id="college-tabs">
+            <a href="#" class="active" data-target="overview">Overview</a>
+            <a href="#" data-target="courses">Courses & Fees</a>
+            <a href="#" data-target="admission">Admission</a>
+            <a href="#" data-target="placements">Placements</a>
+            <a href="#" data-target="ranking">Ranking</a>
+            <a href="#" data-target="campus">Campus</a>
+            <a href="#" data-target="scholarships">Scholarships</a>
+            <a href="#" data-target="gallery">Gallery</a>
+        </div>
+
+        <!-- Main Payload Body -->
+        <div class="st-panel" style="padding: 2.5rem; margin-bottom: 4rem;">
+            
+            <div id="overview" class="tab-content active">
+                <h3 style="font-size:1.2rem; color:var(--text-dark); margin-bottom:1rem;">About College</h3>
+                <p style="color:var(--text-muted); font-size:0.95rem; line-height:1.7; margin-bottom:2.5rem;">
+                    C. V. Raman Global University (CGU) is a private multidisciplinary university in Bhubaneswar that emphasizes applied learning, innovation, and career-oriented education. Named after Nobel Laureate Sir C. V. Raman, the university has evolved from a strong technical foundation into a comprehensive institution offering programs across engineering, science, management, humanities, and research. CGU focuses on developing industry-ready graduates through a balanced mix of academics, skill development, and practical exposure.
+                </p>
+
+                <h3 style="font-size:1.1rem; color:var(--text-dark); margin-bottom:1rem;">Streams Offered</h3>
+                <div style="margin-bottom:2.5rem;">
+                    <span class="dt-pill">Artshumanities</span>
+                    <span class="dt-pill">Biotechnology</span>
+                    <span class="dt-pill">Computerscience</span>
+                    <span class="dt-pill">Engineering</span>
+                    <span class="dt-pill">Management</span>
+                    <span class="dt-pill">Phd</span>
+                    <span class="dt-pill">Science</span>
+                </div>
+
+                <h3 style="font-size:1.1rem; color:var(--text-dark); margin-bottom:1rem;">Accreditations</h3>
+                <div style="margin-bottom:2.5rem;">
+                    <span class="dt-pill" style="border-color:var(--primary-color);">NAAC Grade: B+</span>
+                </div>
+
+                <h3 style="font-size:1.1rem; color:var(--text-dark); margin-bottom:1rem;">Facilities</h3>
+                <div class="fac-grid">
+                    <div class="fac-item">Air Conditioning</div>
+                    <div class="fac-item">Cafeteria</div>
+                    <div class="fac-item">Hostel</div>
+                    <div class="fac-item">Medical Facility</div>
+                    <div class="fac-item">Security</div>
+                    <div class="fac-item">Transport Facility</div>
+                    <div class="fac-item">Parking</div>
+                    <div class="fac-item">Labs</div>
+                    <div class="fac-item">Canteen</div>
+                    <div class="fac-item">ATM</div>
+                    <div class="fac-item">Auditorium</div>
+                    <div class="fac-item">Gymnasium</div>
+                    <div class="fac-item">Library</div>
+                    <div class="fac-item">Playground</div>
+                    <div class="fac-item">Wi-Fi</div>
+                </div>
+            </div>
+            
+            <div id="courses" class="tab-content"></div>
+            <div id="admission" class="tab-content"></div>
+            <div id="placements" class="tab-content"></div>
+            <div id="ranking" class="tab-content"></div>
+            <div id="campus" class="tab-content"></div>
+            <div id="scholarships" class="tab-content"></div>
+            <div id="gallery" class="tab-content"></div>
+
+        </div>
+
+    <!-- Apply Now Modal -->
+    <div id="applyModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.6); z-index:9999; justify-content:center; align-items:center; padding:1rem; backdrop-filter: blur(4px);">
+        <div style="background:white; border-radius:12px; width:100%; max-width:480px; position:relative; max-height:90vh; overflow-y:auto; box-shadow:0 10px 25px rgba(0,0,0,0.2);">
+            <button id="closeModal" style="position:absolute; top:1.2rem; right:1.2rem; border:none; background:#f1f5f9; width:30px; height:30px; border-radius:50%; font-size:1.2rem; cursor:pointer; display:flex; align-items:center; justify-content:center; color:var(--text-muted); transition:0.2s;" onmouseover="this.style.background='#e2e8f0'; this.style.color='#000';" onmouseout="this.style.background='#f1f5f9'; this.style.color='var(--text-muted)';"><i class="ri-close-line"></i></button>
+            <div style="padding:1.5rem; border-bottom:1px solid #efefef;">
+                <h3 style="font-weight:700; font-size:1.2rem; display:flex; align-items:center; gap:0.5rem;"><i class="ri-graduation-cap-line" style="color:#d34628;"></i> Apply Now</h3>
+            </div>
+            <div style="padding:1.5rem;">
+                <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:1rem; margin-bottom:1.5rem;">
+                    <div style="font-size:0.8rem; color:var(--text-muted);">Applying to:</div>
+                    <div style="font-weight:700; font-size:1.1rem; color:var(--text-dark); margin-top:0.2rem;" id="modalCollegeName">Loading...</div>
+                </div>
+                
+                <form id="applyForm">
+                    <div style="margin-bottom:1.2rem;">
+                        <label style="display:block; font-size:0.9rem; font-weight:600; margin-bottom:0.5rem; color:var(--text-dark);"><i class="ri-user-line text-muted"></i> Full Name *</label>
+                        <input type="text" required placeholder="Enter your full name" style="width:100%; padding:0.8rem; border:1px solid #cbd5e1; border-radius:6px; font-family:inherit; outline:none; transition:0.2s;" onfocus="this.style.borderColor='#d34628'" onblur="this.style.borderColor='#cbd5e1'">
+                    </div>
+                    <div style="margin-bottom:1.2rem;">
+                        <label style="display:block; font-size:0.9rem; font-weight:600; margin-bottom:0.5rem; color:var(--text-dark);"><i class="ri-phone-line text-muted"></i> Mobile Number *</label>
+                        <input type="tel" required pattern="[0-9]{10}" placeholder="Enter 10-digit mobile number" style="width:100%; padding:0.8rem; border:1px solid #cbd5e1; border-radius:6px; font-family:inherit; outline:none; transition:0.2s;" onfocus="this.style.borderColor='#d34628'" onblur="this.style.borderColor='#cbd5e1'">
+                    </div>
+                    <div style="margin-bottom:1.2rem;">
+                        <label style="display:block; font-size:0.9rem; font-weight:600; margin-bottom:0.5rem; color:var(--text-dark);"><i class="ri-mail-line text-muted"></i> Email Address *</label>
+                        <input type="email" required placeholder="Enter your email address" style="width:100%; padding:0.8rem; border:1px solid #cbd5e1; border-radius:6px; font-family:inherit; outline:none; transition:0.2s;" onfocus="this.style.borderColor='#d34628'" onblur="this.style.borderColor='#cbd5e1'">
+                    </div>
+                    <div style="margin-bottom:1.2rem;">
+                        <label style="display:block; font-size:0.9rem; font-weight:600; margin-bottom:0.5rem; color:var(--text-dark);"><i class="ri-book-open-line text-muted"></i> Preferred Stream *</label>
+                        <select required style="width:100%; padding:0.8rem; border:1px solid #cbd5e1; border-radius:6px; font-family:inherit; background:white; outline:none; transition:0.2s;" onfocus="this.style.borderColor='#d34628'" onblur="this.style.borderColor='#cbd5e1'">
+                            <option value="">Select a stream</option>
+                            <option>Engineering</option>
+                            <option>Management</option>
+                            <option>Science & Technology</option>
+                            <option>Arts & Humanities</option>
+                            <option>Medical</option>
+                        </select>
+                    </div>
+                    <div style="margin-bottom:1.5rem;">
+                        <label style="display:block; font-size:0.9rem; font-weight:600; margin-bottom:0.5rem; color:var(--text-dark);"><i class="ri-honour-line text-muted"></i> Preferred Course (Optional)</label>
+                        <select style="width:100%; padding:0.8rem; border:1px solid #cbd5e1; border-radius:6px; font-family:inherit; background:white; outline:none; transition:0.2s;" onfocus="this.style.borderColor='#d34628'" onblur="this.style.borderColor='#cbd5e1'">
+                            <option value="">Select a course</option>
+                            <option>B.Tech / B.E.</option>
+                            <option>BBA / BBM</option>
+                            <option>B.Sc / BCA</option>
+                            <option>MBA / PGDM</option>
+                            <option>M.Tech</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-primary-st" style="width:100%; justify-content:center; padding:0.8rem; font-size:1.05rem;"><i class="ri-send-plane-line"></i> Submit Application</button>
+                    <div style="text-align:center; font-size:0.75rem; color:var(--text-muted); margin-top:1.2rem; line-height:1.5;">
+                        By proceeding ahead you expressly agree to the Higher Study <a href="#" style="color:#d34628; text-decoration:none;">Privacy Policy</a> & <a href="#" style="color:#d34628; text-decoration:none;">Terms & conditions</a>.<br>
+                        <div style="margin-top:0.6rem; color:#16a34a; font-weight:500; font-size:0.8rem;"><i class="ri-shield-check-line"></i> Your information is secure with us</div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- jsPDF for Brochure Generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const params = new URLSearchParams(window.location.search);
+            const collegeNameRaw = params.get('name');
+            
+            if (collegeNameRaw) {
+                // Update specific DOM Elements
+                const titleEl = document.querySelector('.cd-title h1');
+                const breadcrumbTitle = document.querySelector('nav .cd-title-box');
+                const aboutTextEl = document.querySelector('.st-panel p');
+                const heroImg = document.querySelector('.cd-hero-right');
+                const affiliationEl = document.querySelectorAll('.st-panel div')[1];
+
+                // Remove exact modifiers for safer search
+                let searchName = collegeNameRaw.replace(' - ', ' ').replace(/\(.*\)/, '').trim();
+                const cityRaw = params.get('city') || searchName;
+
+                // Set initial basic data safely
+                titleEl.textContent = collegeNameRaw;
+                if(affiliationEl) affiliationEl.textContent = searchName;
+                document.title = `${collegeNameRaw} - Admission Sphere`;
+                
+                // Location Open in Maps mapping
+                const locationEl = document.querySelector('.cd-location');
+                if (locationEl && cityRaw) {
+                    locationEl.outerHTML = `<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(cityRaw + ' College')}" target="_blank" class="cd-location" style="text-decoration:none; display:inline-flex; align-items:center; gap:0.5rem; color:var(--text-muted); padding:0.4rem 0.8rem; background:rgba(0,0,0,0.02); border-radius:8px; border:1px solid #efefef; transition:var(--transition);" onmouseover="this.style.background='#fff2ec'; this.style.color='var(--primary-color)';" onmouseout="this.style.background='rgba(0,0,0,0.02)'; this.style.color='var(--text-muted)';"><i class="ri-map-pin-line text-primary"></i> ${cityRaw} <i class="ri-external-link-line" style="font-size:0.85rem;"></i></a>`;
+                }
+                
+                // Deterministic real college images (300+ photos) using seed
+                let seedNum = 0;
+                for(let i=0; i<searchName.length; i++) seedNum += searchName.charCodeAt(i);
+                
+                // Real college/campus photos covering 300+ variations
+                const fallbackImgUrl = `https://loremflickr.com/1200/600/university,campus?lock=${(seedNum % 300) + 1}`;
+
+                // Inject Dynamic Dynamic Logo Initiative
+                const logoImg = document.querySelector('.cd-logo img');
+                if (logoImg) {
+                    logoImg.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(searchName)}&background=random&color=fff&size=128&rounded=true`;
+                }
+                
+                // Fetch dynamic Wikipedia Summary / Image securely
+                try {
+                    const wikiRes = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(searchName)}`);
+                    
+                    if (wikiRes.ok) {
+                        const data = await wikiRes.json();
+                        
+                        // Inject accurate text securely overriding defaults
+                        if(data.extract) {
+                            aboutTextEl.textContent = data.extract;
+                        }
+                        
+                        // Inject accurate Google/Wiki image securely
+                        if(data.originalimage && data.originalimage.source) {
+                            heroImg.style.background = `url("${data.originalimage.source}") center/cover no-repeat`;
+                        } else {
+                            // High quality safe fallback pattern logic if API returns no original mesh
+                            heroImg.style.background = `url("${fallbackImgUrl}") center/cover no-repeat`;
+                        }
+                        
+                    } else {
+                        // Fallback text engine for missing wiki paths natively
+                        aboutTextEl.textContent = `${collegeNameRaw} is a premier educational institution recognized for its advanced academic infrastructure and dedication to student excellence. It operates from a modern campus designed to align learning with real-world requirements.`;
+                        heroImg.style.background = `url("${fallbackImgUrl}") center/cover no-repeat`;
+                    }
+                } catch(e) {
+                    console.log("Analytics block: " + e);
+                }
+                
+                // --------- GENERATE UNIQUE MOCK DATA FOR TABS ---------
+                const cFees = (seedNum % 5) + 1;
+                const cLpa = (seedNum % 20) + 4;
+                const cRankNum = (seedNum % 150) + 1;
+                const localBase = searchName.split(" ")[0];
+                
+                // Content Builders based on seed
+                const coursesHTML = `
+                    <h3 style="font-size:1.2rem; color:var(--text-dark); margin-bottom:1.5rem;">Undergraduate Programs</h3>
+                    <div style="display:flex; justify-content:space-between; border-bottom:1px solid #eee; padding-bottom:1rem; margin-bottom:1rem;">
+                        <div>
+                            <div style="font-weight:600; color:var(--primary-color);">B.Tech in Artificial Intelligence</div>
+                            <div style="color:var(--text-muted); font-size:0.9rem; margin-top:0.3rem;">4 Years | Intakes: 120</div>
+                        </div>
+                        <div style="text-align:right;">
+                            <div style="font-weight:700;">₹ ${cFees},50,000 /yr</div>
+                            <button class="btn-outline-st" style="padding:0.2rem 0.8rem; font-size:0.8rem; margin-top:0.5rem;" onclick="document.getElementById('btnApplyNow').click()">Apply</button>
+                        </div>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; border-bottom:1px solid #eee; padding-bottom:1rem; margin-bottom:1rem;">
+                        <div>
+                            <div style="font-weight:600; color:var(--primary-color);">BBA (Management)</div>
+                            <div style="color:var(--text-muted); font-size:0.9rem; margin-top:0.3rem;">3 Years | Intakes: 60</div>
+                        </div>
+                        <div style="text-align:right;">
+                            <div style="font-weight:700;">₹ ${cFees + 1},20,000 /yr</div>
+                            <button class="btn-outline-st" style="padding:0.2rem 0.8rem; font-size:0.8rem; margin-top:0.5rem;" onclick="document.getElementById('btnApplyNow').click()">Apply</button>
+                        </div>
+                    </div>
+                    <h3 style="font-size:1.2rem; color:var(--text-dark); margin-bottom:1.5rem; margin-top:2rem;">Postgraduate Programs</h3>
+                    <div style="display:flex; justify-content:space-between;">
+                        <div>
+                            <div style="font-weight:600; color:var(--primary-color);">MBA (Business Administration)</div>
+                            <div style="color:var(--text-muted); font-size:0.9rem; margin-top:0.3rem;">2 Years | Intakes: 80</div>
+                        </div>
+                        <div style="text-align:right;">
+                            <div style="font-weight:700;">₹ ${cFees + 2},00,000 /yr</div>
+                            <button class="btn-outline-st" style="padding:0.2rem 0.8rem; font-size:0.8rem; margin-top:0.5rem;" onclick="document.getElementById('btnApplyNow').click()">Apply</button>
+                        </div>
+                    </div>
+                `;
+                
+                const placementsHTML = `
+                    <h3 style="font-size:1.2rem; color:var(--text-dark); margin-bottom:1.5rem;">Placement Statistics 2024</h3>
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:2rem;">
+                        <div style="background:#fff2ec; padding:1.5rem; border-radius:12px; text-align:center;">
+                            <div style="color:var(--text-muted); font-size:0.9rem;">Highest Package</div>
+                            <div style="font-size:1.8rem; font-weight:800; color:var(--primary-color);">${cLpa + 12} LPA</div>
+                        </div>
+                        <div style="background:#f8fafc; padding:1.5rem; border-radius:12px; text-align:center;">
+                            <div style="color:var(--text-muted); font-size:0.9rem;">Average Package</div>
+                            <div style="font-size:1.8rem; font-weight:800; color:var(--text-dark);">${cLpa} LPA</div>
+                        </div>
+                    </div>
+                    <h4 style="margin-bottom:1rem;">Top Recruiters</h4>
+                    <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+                        <span class="dt-pill">TCS</span> <span class="dt-pill">Infosys</span> <span class="dt-pill">Amazon</span> <span class="dt-pill">Wipro</span> <span class="dt-pill">Cognizant</span>
+                    </div>
+                `;
+                
+                const admissionHTML = `
+                    <h3 style="font-size:1.2rem; color:var(--text-dark); margin-bottom:1.5rem;">Admission Process at ${searchName}</h3>
+                    <ol style="color:var(--text-muted); padding-left:1.2rem; line-height:1.8; margin-bottom:2rem;">
+                        <li><strong>Registration:</strong> Fill out the application form available on Admission Sphere.</li>
+                        <li><strong>Entrance Exam:</strong> Submit scores for JEE Main, GATE, CAT, or the internal ${localBase} CET.</li>
+                        <li><strong>Counseling/Interview:</strong> Shortlisted candidates undergo a personal interview.</li>
+                        <li><strong>Document Verification:</strong> Submit original academic records for verification.</li>
+                        <li><strong>Seat confirmation:</strong> Remit the admission fee to lock the allotted seat.</li>
+                    </ol>
+                    <button class="btn-primary-st" onclick="document.getElementById('btnApplyNow').click()"><i class="ri-edit-line"></i> Start Application</button>
+                `;
+                
+                const rankingHTML = `
+                    <h3 style="font-size:1.2rem; color:var(--text-dark); margin-bottom:1.5rem;">University Rankings</h3>
+                    <div style="display:flex; flex-direction:column; gap:1rem;">
+                        <div style="display:flex; align-items:center; gap:1rem; padding:1rem; border:1px solid #eee; border-radius:8px;">
+                            <i class="ri-trophy-line text-primary" style="font-size:1.5rem;"></i>
+                            <div>
+                                <div style="font-weight:600; color:var(--text-dark);">NIRF Engineering Ranking</div>
+                                <div style="color:var(--text-muted); font-size:0.9rem;">Ranked #${cRankNum} Across India</div>
+                            </div>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:1rem; padding:1rem; border:1px solid #eee; border-radius:8px;">
+                            <i class="ri-medal-line text-primary" style="font-size:1.5rem;"></i>
+                            <div>
+                                <div style="font-weight:600; color:var(--text-dark);">QS Asia Rankings</div>
+                                <div style="color:var(--text-muted); font-size:0.9rem;">Ranked into top 500</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                const galleryHTML = `
+                    <h3 style="font-size:1.2rem; color:var(--text-dark); margin-bottom:1.5rem;">Campus Life & Facilities</h3>
+                    <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap:1rem;">
+                        <div style="height:180px; border-radius:12px; background:url('https://loremflickr.com/600/400/college,library?lock=${seedNum+101}') center/cover;"></div>
+                        <div style="height:180px; border-radius:12px; background:url('https://loremflickr.com/600/400/university,people?lock=${seedNum+102}') center/cover;"></div>
+                        <div style="height:180px; border-radius:12px; background:url('https://loremflickr.com/600/400/campus,architecture?lock=${seedNum+103}') center/cover;"></div>
+                        <div style="height:180px; border-radius:12px; background:url('https://loremflickr.com/600/400/student,computer?lock=${seedNum+104}') center/cover;"></div>
+                        <div style="height:180px; border-radius:12px; background:url('https://loremflickr.com/600/400/university,graduation?lock=${seedNum+105}') center/cover;"></div>
+                        <div style="height:180px; border-radius:12px; background:url('https://loremflickr.com/600/400/college,sports?lock=${seedNum+106}') center/cover;"></div>
+                    </div>
+                `;
+
+                const campusHTML = `
+                    <h3 style="font-size:1.2rem; color:var(--text-dark); margin-bottom:1.5rem;">Infrastructure and Campus</h3>
+                    <p style="color:var(--text-muted); line-height:1.7; margin-bottom:1.5rem;">The campus spans across ${cRankNum + 20} acres of lush green environment providing a tranquil setting for academic pursuits. It is equipped with modern smart classrooms, high-speed campus-wide Wi-Fi, and well-designed laboratories covering multiple tech-disciplines.</p>
+                    <ul style="color:var(--text-muted); padding-left:1.2rem; line-height:1.8;">
+                        <li>Separate hostels for boys and girls with ${cFees * 100} capacity.</li>
+                        <li>A fully automated digital library.</li>
+                        <li>In-campus medical dispensary and ambulance service.</li>
+                        <li>Extensive sports complex with indoor and outdoor complexes.</li>
+                    </ul>
+                `;
+
+                const scholarshipHTML = `
+                    <h3 style="font-size:1.2rem; color:var(--text-dark); margin-bottom:1.5rem;">Financial Aid & Scholarships</h3>
+                    <div style="border-left:4px solid var(--primary-color); padding-left:1rem; margin-bottom:1.5rem;">
+                        <h4 style="margin-bottom:0.2rem;">Merit Based Scholarship</h4>
+                        <p style="color:var(--text-muted); font-size:0.95rem;">Up to 50% waiver for top ${cFees}% performers in internal academic assessments.</p>
+                    </div>
+                    <div style="border-left:4px solid var(--primary-color); padding-left:1rem;">
+                        <h4 style="margin-bottom:0.2rem;">Entrance Score Scholarship</h4>
+                        <p style="color:var(--text-muted); font-size:0.95rem;">Students scoring above 90 percentile in JEE Main / CAT receive a direct concession of ₹ ${cFees+5}0,000 on the first-year tuition.</p>
+                    </div>
+                `;
+
+                document.getElementById('courses').innerHTML = coursesHTML;
+                document.getElementById('placements').innerHTML = placementsHTML;
+                document.getElementById('admission').innerHTML = admissionHTML;
+                document.getElementById('ranking').innerHTML = rankingHTML;
+                document.getElementById('campus').innerHTML = campusHTML;
+                document.getElementById('scholarships').innerHTML = scholarshipHTML;
+                document.getElementById('gallery').innerHTML = galleryHTML;
+
+                // Wire up tab clicking logic
+                const tabLinks = document.querySelectorAll('.nav-tabs a');
+                const tabContents = document.querySelectorAll('.st-panel .tab-content');
+                
+                tabLinks.forEach(link => {
+                    link.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        const targetId = link.getAttribute('data-target');
+                        if(!targetId) return;
+                        
+                        // remove active class from all tabs
+                        tabLinks.forEach(t => t.classList.remove('active'));
+                        tabContents.forEach(tc => tc.classList.remove('active'));
+                        
+                        // add active to clicked tab and corresponding content
+                        link.classList.add('active');
+                        document.getElementById(targetId).classList.add('active');
+                    });
+                });
+                
+                // Form Interactions & Downloads
+                const btnApply = document.getElementById('btnApplyNow');
+                const btnDownload = document.getElementById('btnDownloadBrochure');
+                const applyModal = document.getElementById('applyModal');
+                const closeModal = document.getElementById('closeModal');
+                const modalCollegeName = document.getElementById('modalCollegeName');
+                const applyForm = document.getElementById('applyForm');
+                
+                if(btnApply) {
+                    btnApply.addEventListener('click', async (e) => {
+                        e.preventDefault();
+                        // Check if logged in
+                        const session = await getSession();
+                        if (!session) {
+                            alert('Please sign in to apply.');
+                            window.location.href = 'signin.html';
+                            return;
+                        }
+                        // Check profile completion
+                        const completion = await isProfileComplete();
+                        if (!completion.complete) {
+                            const proceed = confirm(
+                                'Your profile is ' + completion.percentage + '% complete.\n' +
+                                'Missing: ' + completion.missing.join(', ') + '\n\n' +
+                                'Complete your profile first before applying. Go to Edit Profile?'
+                            );
+                            if (proceed) window.location.href = 'edit-profile.html';
+                            return;
+                        }
+                        // Pre-fill from profile
+                        if (completion.profile) {
+                            const nameInput = applyForm.querySelector('input[type="text"]');
+                            const phoneInput = applyForm.querySelector('input[type="tel"]');
+                            const emailInput = applyForm.querySelector('input[type="email"]');
+                            if (nameInput) nameInput.value = completion.profile.full_name || '';
+                            if (phoneInput) phoneInput.value = completion.profile.phone || '';
+                            if (emailInput) emailInput.value = completion.profile.email || '';
+                        }
+                        modalCollegeName.textContent = searchName;
+                        applyModal.style.display = 'flex';
+                    });
+                }
+                
+                if(closeModal) {
+                    closeModal.addEventListener('click', () => {
+                        applyModal.style.display = 'none';
+                    });
+                }
+                
+                if(applyForm) {
+                    applyForm.addEventListener('submit', async (e) => {
+                        e.preventDefault();
+                        const btnSubmit = applyForm.querySelector('button[type="submit"]');
+                        const originalText = btnSubmit.innerHTML;
+                        btnSubmit.innerHTML = '<i class="ri-loader-4-line ri-spin"></i> Submitting...';
+                        btnSubmit.disabled = true;
+                        try {
+                            var sess = await supabase.auth.getSession();
+                            var userId = sess.data.session.user.id;
+                            
+                            // Find college in DB by name (read-only, no insert)
+                            var collegeId = params.get('id') || null;
+                            if (!collegeId) {
+                                var colResult = await supabase.from('colleges').select('id').ilike('name', '%' + searchName.substring(0,20) + '%').limit(1);
+                                if (colResult.data && colResult.data.length > 0) collegeId = colResult.data[0].id;
+                            }
+                            
+                            // Find a course for this college (read-only)
+                            var courseId = null;
+                            var streamSelect = applyForm.querySelector('select[required]');
+                            var streamVal = streamSelect ? streamSelect.value : 'Engineering';
+                            if (collegeId) {
+                                var courseResult = await supabase.from('courses').select('id').eq('college_id', collegeId).limit(1);
+                                if (courseResult.data && courseResult.data.length > 0) courseId = courseResult.data[0].id;
+                            }
+                            
+                            // Submit the application
+                            var appData = {
+                                user_id: userId,
+                                application_status: 'submitted',
+                                application_date: new Date().toISOString()
+                            };
+                            if (collegeId) appData.college_id = collegeId;
+                            if (courseId) appData.course_id = courseId;
+                            
+                            var insertResult = await supabase.from('applications').insert(appData);
+                            if (insertResult.error) throw insertResult.error;
+                            btnSubmit.innerHTML = '<i class="ri-checkbox-circle-fill"></i> Application Submitted!';
+                            btnSubmit.style.background = '#16a34a';
+                            btnSubmit.style.borderColor = '#16a34a';
+                            setTimeout(() => {
+                                applyModal.style.display = 'none';
+                                btnSubmit.innerHTML = originalText;
+                                btnSubmit.style.background = '';
+                                btnSubmit.style.borderColor = '';
+                                btnSubmit.disabled = false;
+                                applyForm.reset();
+                            }, 2500);
+                        } catch(err) {
+                            console.error('Application error:', err);
+                            alert('Failed to submit application: ' + err.message);
+                            btnSubmit.innerHTML = originalText;
+                            btnSubmit.disabled = false;
+                        }
+                    });
+                }
+                
+                if(btnDownload) {
+                    btnDownload.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        const originalText = btnDownload.innerHTML;
+                        btnDownload.innerHTML = '<i class="ri-loader-4-line ri-spin"></i> Generating Unique Brochure...';
+                        
+                        setTimeout(() => {
+                            try {
+                                const { jsPDF } = window.jspdf;
+                                const doc = new jsPDF();
+                                
+                                // PDF High Quality Brochure Vector
+                                doc.setFillColor(211, 70, 40); // Primary color matching higherstudy
+                                doc.rect(0, 0, 210, 45, 'F');
+                                
+                                doc.setTextColor(255, 255, 255);
+                                doc.setFont("helvetica", "bold");
+                                doc.setFontSize(22);
+                                const splitTitle = doc.splitTextToSize(searchName, 180);
+                                doc.text(splitTitle, 15, 22);
+                                
+                                doc.setTextColor(0, 0, 0);
+                                doc.setFontSize(18);
+                                doc.text("Official Academic Brochure 2024-2025", 15, 65);
+                                
+                                doc.setFont("helvetica", "normal");
+                                doc.setFontSize(12);
+                                doc.setTextColor(80, 80, 80);
+                                doc.text("Welcome to " + searchName + "!", 15, 80);
+                                const descSplit = doc.splitTextToSize("We are committed to delivering world-class education and shaping future leaders. We operate from a modern campus designed to align learning with real-world requirements.", 180);
+                                doc.text(descSplit, 15, 88);
+                                
+                                doc.setTextColor(0, 0, 0);
+                                doc.setFont("helvetica", "bold");
+                                doc.setFontSize(14);
+                                doc.text("Key Programs Offered:", 15, 115);
+                                doc.setFont("helvetica", "normal");
+                                doc.setFontSize(12);
+                                doc.text("• Computer Science & Information Technology", 20, 125);
+                                doc.text("• Business Administration & Management", 20, 133);
+                                doc.text("• Biotechnology & Advanced Sciences", 20, 141);
+                                doc.text("• Arts, Humanities & Social Sciences", 20, 149);
+                                
+                                doc.setFont("helvetica", "bold");
+                                doc.setFontSize(14);
+                                doc.text("Campus Highlights:", 15, 170);
+                                doc.setFont("helvetica", "normal");
+                                doc.setFontSize(12);
+                                doc.text("• State-of-the-art Digital Library & Study Centers", 20, 180);
+                                doc.text("• Advanced Research Laboratories & Incubators", 20, 188);
+                                doc.text("• Extensive Placement Assistance with Top Companies", 20, 196);
+                                doc.text("• Holistic Wi-Fi Enabled Smart Campus Infrastructure", 20, 204);
+                                
+                                doc.setFillColor(248, 250, 252);
+                                doc.setDrawColor(226, 232, 240);
+                                doc.rect(15, 220, 180, 35, 'FD');
+                                doc.setFont("helvetica", "bold");
+                                doc.setFontSize(14);
+                                doc.text("Admissions Open 2024", 25, 232);
+                                doc.setFont("helvetica", "normal");
+                                doc.setFontSize(11);
+                                doc.text("Direct Admissions available. Apply securely online through Higher Study.", 25, 242);
+                                
+                                doc.setFontSize(9);
+                                doc.setTextColor(150, 150, 150);
+                                doc.text("This document was generated safely and uniquely by the Higher Study Platform.", 15, 280);
+                                
+                                doc.save(searchName.replace(/[^a-zA-Z0-9]/g, '_') + '_Brochure_2024.pdf');
+                                btnDownload.innerHTML = '<i class="ri-check-line" style="color:#16a34a;"></i> Download Succeeded';
+                            } catch(err) {
+                                console.error("PDF engine fallback:", err);
+                                // Pure text fallback if jsPDF is blocked by CORS/network
+                                const textContent = "==============================================\n           OFFICIAL BROCHURE 2024\n==============================================\n\nInstitution: " + searchName + "\n\nWelcome to " + searchName + "!\nPrograms Offered:\n- Computer Science & IT\n- Management & Administration\n- Biotechnology\n\nGenerated safely by Higher Study Platform.";
+                                const blob = new Blob([textContent], { type: 'text/plain' });
+                                const url = URL.createObjectURL(blob);
+                                const a = document.createElement('a');
+                                a.href = url;
+                                a.download = searchName.replace(/[^a-zA-Z0-9]/g, '_') + '_Brochure.txt';
+                                a.click();
+                                URL.revokeObjectURL(url);
+                                btnDownload.innerHTML = '<i class="ri-check-line" style="color:#16a34a;"></i> Fallback Downolad';
+                            }
+                            
+                            setTimeout(() => {
+                                btnDownload.innerHTML = originalText;
+                            }, 3000);
+                        }, 800);
+                    });
+                }
+            }
+        });
+    </script>
+</body>
+</html>

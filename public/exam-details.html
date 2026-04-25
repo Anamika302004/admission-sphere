@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Details - Admission Sphere</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="stylesheet" href="css/main.css">
+    <script src="https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+    <style>
+        body{background:#fbfbfc;margin:0;padding:0;}
+        .hero-banner{background:linear-gradient(to right,#fff4f2,#fff);border-bottom:1px solid #eee;padding:3rem 0;}
+        .container{max-width:1400px;margin:0 auto;padding:0 1.5rem;}
+        .exam-header-grid{display:grid;grid-template-columns:2fr 1fr;gap:2rem;}
+        .ex-tags{display:flex;gap:0.5rem;margin-bottom:1rem;}
+        .ex-tags span{border:1px solid var(--border-color);background:white;padding:0.3rem 1rem;border-radius:20px;font-size:0.8rem;color:var(--text-dark);font-weight:500;}
+        .exam-title{font-size:2.2rem;font-weight:800;color:var(--text-dark);margin-bottom:0.5rem;}
+        .exam-sub{color:var(--text-muted);font-size:1.05rem;margin-bottom:1.5rem;}
+        .exam-desc{color:var(--text-muted);line-height:1.7;font-size:0.95rem;}
+        .date-box{background:white;border-radius:12px;border:1px solid var(--border-color);padding:1.5rem;box-shadow:0 4px 6px rgba(0,0,0,0.02);}
+        .date-box h3{margin-bottom:1.5rem;font-size:1.25rem;font-weight:700;}
+        .date-item{display:flex;align-items:flex-start;gap:10px;margin-bottom:1.2rem;}
+        .date-item i{margin-top:3px;color:var(--text-muted);}
+        .date-txt .lbl{font-size:0.85rem;color:var(--text-muted);display:block;margin-bottom:2px;}
+        .date-txt .val{font-weight:600;color:var(--text-dark);display:block;}
+        .main-content{padding:2rem 0;}
+        .nav-tabs{display:flex;gap:1rem;border-bottom:1px solid var(--border-color);margin-bottom:2rem;overflow-x:auto;}
+        .nav-tabs a{padding:1rem 1.5rem;font-weight:600;color:var(--text-muted);border-bottom:2px solid transparent;transition:0.2s;white-space:nowrap;text-decoration:none;}
+        .nav-tabs a:hover{color:var(--primary-color);}
+        .nav-tabs a.active{color:var(--text-dark);border-bottom-color:var(--text-dark);}
+        .st-panel{background:white;border-radius:12px;border:1px solid var(--border-color);padding:2rem;margin-bottom:1.5rem;}
+        .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
+        @media(max-width:900px){.exam-header-grid{grid-template-columns:1fr;}.grid-2{grid-template-columns:1fr;}}
+        .info-row{display:flex;justify-content:space-between;padding:0.8rem 0;border-bottom:1px dashed #eee;font-size:0.95rem;}
+        .info-row:last-child{border-bottom:none;}
+        .info-lbl{color:var(--text-muted);}
+        .info-val{font-weight:600;color:var(--text-dark);text-align:right;}
+        .tab-content{display:none;}
+        .tab-content.active{display:block;animation:fadeIn 0.3s ease-in-out;}
+        @keyframes fadeIn{from{opacity:0;transform:translateY(5px);}to{opacity:1;transform:translateY(0);}}
+        .btn-link{display:inline-flex;align-items:center;justify-content:center;gap:0.5rem;width:100%;padding:0.8rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;color:var(--text-dark);font-weight:500;transition:0.2s;text-decoration:none;}
+        .btn-link:hover{background:#fff2ec;color:var(--primary-color);border-color:#ffe6dc;}
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <div class="logo-box">as</div>
+                <div style="display:flex; flex-direction:column; margin-left:10px;">
+                    <span style="font-weight:700; color:var(--text-dark); line-height:1; font-size:1.1rem;">Admission Sphere</span>
+                    <span style="font-size:0.75rem; color:var(--text-muted); line-height:1; margin-top:0.2rem;">gateway to higher education</span>
+                </div>
+            </a>
+            <div class="nav-links">
+                <a href="colleges.html" class="nav-link">Colleges</a>
+                <a href="courses.html" class="nav-link">Courses</a>
+                <a href="exams.html" class="nav-link text-primary">Exams</a>
+            </div>
+            <div class="nav-search">
+                <i class="ri-search-line search-icon"></i>
+                <input type="text" placeholder="Search colleges, courses, exams...">
+                <button class="search-btn">Search</button>
+            </div>
+            <div class="nav-actions">
+                <a href="dashboard.html" class="nav-signin" style="display:flex; align-items:center; gap:0.4rem;"><i class="ri-user-line"></i> Profile</a>
+            </div>
+        </div>
+    </nav>
+
+    <div id="loader" style="padding:5rem;text-align:center;">
+        <i class="ri-loader-4-line ri-spin text-primary" style="font-size:3rem;"></i>
+        <p style="margin-top:1rem;color:var(--text-muted);">Fetching exam details...</p>
+    </div>
+
+    <div id="exam-ui" style="display:none;">
+        <div class="hero-banner">
+            <div class="container exam-header-grid">
+                <div>
+                    <div class="ex-tags" id="e-tags"></div>
+                    <h1 class="exam-title" id="e-title">Exam Title</h1>
+                    <div class="exam-sub" id="e-sub">Entrance • National Level</div>
+                    <p class="exam-desc" id="e-desc">...</p>
+                </div>
+                <div>
+                    <div class="date-box">
+                        <h3>Important Dates</h3>
+                        <div class="date-item"><i class="ri-calendar-check-line"></i><div class="date-txt"><span class="lbl">Registration Start</span><span class="val" id="d-app-start">...</span></div></div>
+                        <div class="date-item"><i class="ri-time-line"></i><div class="date-txt"><span class="lbl">Registration Deadline</span><span class="val" style="color:#d34628;" id="d-app-end">...</span></div></div>
+                        <div class="date-item"><i class="ri-file-list-3-line"></i><div class="date-txt"><span class="lbl">Exam Date</span><span class="val" id="d-exam">...</span></div></div>
+                        <div class="date-item" style="border-bottom:1px solid #eee;padding-bottom:1rem;"><i class="ri-group-line"></i><div class="date-txt"><span class="lbl">Result Date</span><span class="val" id="d-result">...</span></div></div>
+                        <div style="margin-top:1rem;">
+                            <span style="font-size:0.85rem;color:var(--text-muted);">Application Fee</span>
+                            <div style="font-size:1.5rem;font-weight:700;color:#d34628;" id="d-fee">₹0</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container main-content">
+            <div class="nav-tabs">
+                <a href="#" class="active" data-target="overview">Overview</a>
+                <a href="#" data-target="eligibility">Eligibility</a>
+                <a href="#" data-target="syllabus">Syllabus</a>
+                <a href="#" data-target="pattern">Exam Pattern</a>
+            </div>
+
+            <div id="overview" class="tab-content active">
+                <div class="st-panel">
+                    <h2 style="font-size:1.4rem;margin-bottom:1rem;" id="a-title">About Exam</h2>
+                    <p style="color:var(--text-muted);line-height:1.7;" id="a-desc">Exam description goes here.</p>
+                </div>
+                <div class="grid-2">
+                    <div class="st-panel">
+                        <h3 style="font-size:1.2rem;margin-bottom:1.5rem;">Exam Information</h3>
+                        <div class="info-row"><span class="info-lbl">Exam Type:</span><span class="info-val" id="i-type">Entrance</span></div>
+                        <div class="info-row"><span class="info-lbl">Format:</span><span class="info-val" id="i-format">...</span></div>
+                        <div class="info-row"><span class="info-lbl">Stream:</span><span class="info-val" id="i-stream">...</span></div>
+                        <div class="info-row"><span class="info-lbl">Conducted By:</span><span class="info-val" id="i-body">...</span></div>
+                        <div class="info-row"><span class="info-lbl">Duration:</span><span class="info-val" id="i-duration">...</span></div>
+                        <div class="info-row"><span class="info-lbl">Total Marks:</span><span class="info-val" id="i-marks">...</span></div>
+                    </div>
+                    <div class="st-panel">
+                        <h3 style="font-size:1.2rem;margin-bottom:1.5rem;">Official Resources</h3>
+                        <a href="#" target="_blank" class="btn-link" id="off-link"><i class="ri-global-line"></i> Official Website</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="eligibility" class="tab-content">
+                <div class="st-panel">
+                    <h3 style="font-size:1.2rem;margin-bottom:1rem;">Eligibility Criteria</h3>
+                    <ul style="color:var(--text-muted);line-height:1.8;padding-left:1.5rem;">
+                        <li>Candidates must have completed 10+2 from a recognized board.</li>
+                        <li>Minimum aggregate of 50% (45% for reserved categories).</li>
+                        <li>Age limits vary by individual university guidelines.</li>
+                        <li>NRI candidates must produce valid passport/OCI records.</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div id="syllabus" class="tab-content">
+                <div class="st-panel">
+                    <h3 style="font-size:1.2rem;margin-bottom:1rem;">Syllabus Coverage</h3>
+                    <p style="color:var(--text-muted);line-height:1.7;margin-bottom:1rem;">The exam covers foundational subjects aligned to the 10+2 curriculum.</p>
+                    <div style="background:#f8fafc;padding:1.5rem;border-radius:8px;">
+                        <span style="font-weight:600;">Typical subjects:</span>
+                        <ul style="margin-top:0.5rem;color:var(--text-muted);">
+                            <li>Quantitative Aptitude and Logical Reasoning</li>
+                            <li>Subject-specific domain knowledge</li>
+                            <li>General English and Reading Comprehension</li>
+                            <li>Current Affairs and General Knowledge</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="pattern" class="tab-content">
+                <div class="st-panel">
+                    <h3 style="font-size:1.2rem;margin-bottom:1.5rem;">Exam Pattern</h3>
+                    <div class="grid-2" id="pattern-grid">
+                        <div style="border:1px solid #eee;padding:1rem;border-radius:8px;"><div style="font-size:0.85rem;color:var(--text-muted);">Mode</div><div style="font-weight:600;" id="pat-mode">CBT</div></div>
+                        <div style="border:1px solid #eee;padding:1rem;border-radius:8px;"><div style="font-size:0.85rem;color:var(--text-muted);">Duration</div><div style="font-weight:600;" id="pat-dur">120 Minutes</div></div>
+                        <div style="border:1px solid #eee;padding:1rem;border-radius:8px;"><div style="font-size:0.85rem;color:var(--text-muted);">Questions</div><div style="font-weight:600;">MCQs</div></div>
+                        <div style="border:1px solid #eee;padding:1rem;border-radius:8px;"><div style="font-size:0.85rem;color:var(--text-muted);">Marking</div><div style="font-weight:600;" id="pat-mark">+4 correct, -1 incorrect</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const examId = urlParams.get('id');
+        const rawName = urlParams.get('name') || "JEE Main";
+        
+        let examData = null;
+
+        // Method 1: Try loading from Supabase database
+        if (examId) {
+            try {
+                const { data, error } = await supabase.from('exams').select('*').eq('id', examId).single();
+                if (!error && data) examData = mapSupabaseExam(data);
+            } catch(e) { console.log('Supabase exam fetch failed, trying CSV fallback'); }
+        }
+        
+        if (!examData) {
+            try {
+                const { data, error } = await supabase.from('exams').select('*').ilike('name', '%' + rawName + '%').limit(1).single();
+                if (!error && data) examData = mapSupabaseExam(data);
+            } catch(e) { console.log('Supabase name search failed'); }
+        }
+
+        // Method 2: Fallback to CSV
+        if (!examData) {
+            try {
+                examData = await loadFromCSV(rawName);
+            } catch(e) { console.log('CSV fallback failed:', e); }
+        }
+
+        // Method 3: Generate reasonable defaults
+        if (!examData) {
+            examData = generateFallback(rawName);
+        }
+
+        // Populate UI
+        populateExamUI(examData);
+        setupTabs();
+    });
+
+    function mapSupabaseExam(e) {
+        const fmDate = (d) => {
+            if (!d) return 'TBA';
+            return new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+        };
+        return {
+            title: e.name,
+            stream: e.stream || 'General',
+            type: e.exam_type || 'Entrance',
+            body: e.conducting_body || 'NTA',
+            desc: e.description || (e.name + ' is a national-level entrance examination.'),
+            regStart: fmDate(e.registration_start_date),
+            regEnd: fmDate(e.registration_end_date),
+            examDate: fmDate(e.exam_date),
+            resultDate: 'TBA',
+            fee: e.registration_fee ? '₹' + Number(e.registration_fee).toLocaleString('en-IN') : '₹1,000',
+            format: e.exam_format || 'Online (CBT)',
+            duration: e.duration_minutes ? e.duration_minutes + ' Minutes' : '180 Minutes',
+            totalMarks: e.total_marks || 300,
+            marking: e.marking_scheme || '+4 for correct, -1 for incorrect',
+            website: e.official_website || '#',
+            difficulty: e.difficulty_level || 'Moderate'
+        };
+    }
+
+    function loadFromCSV(name) {
+        return new Promise((resolve, reject) => {
+            Papa.parse("data/simulated_exams.csv", {
+                download: true, header: true,
+                complete: function(results) {
+                    try {
+                        const exams = results.data;
+                        let target = exams.find(e => e.Title && e.Title.toLowerCase().includes(name.toLowerCase()));
+                        if (!target && exams.length > 0) target = exams.find(e => e.Title) || exams[0];
+                        if (target && target.Title) {
+                            resolve({
+                                title: target.Title,
+                                stream: target.Stream || 'General',
+                                type: 'Entrance',
+                                body: target.Body || 'NTA',
+                                desc: target.Title + ' is a critical entrance exam conducted by ' + (target.Body || 'NTA') + '.',
+                                regStart: '15 Jan 2025',
+                                regEnd: target.ApplyBy || 'TBA',
+                                examDate: target.ExamDate || 'TBA',
+                                resultDate: 'TBA',
+                                fee: target.Fee || '₹1,000',
+                                format: 'Online (CBT)',
+                                duration: '180 Minutes',
+                                totalMarks: 300,
+                                marking: '+4 for correct, -1 for incorrect',
+                                website: '#',
+                                difficulty: 'Moderate'
+                            });
+                        } else reject('Not found');
+                    } catch(e) { reject(e); }
+                },
+                error: function(err) { reject(err); }
+            });
+        });
+    }
+
+    function generateFallback(name) {
+        return {
+            title: name, stream: 'Engineering', type: 'Entrance', body: 'NTA',
+            desc: name + ' is one of the most important entrance examinations in India for undergraduate admissions.',
+            regStart: 'Jan 2025', regEnd: 'Mar 2025', examDate: 'Apr 2025', resultDate: 'Jun 2025',
+            fee: '₹1,000', format: 'Online (CBT)', duration: '180 Minutes', totalMarks: 300,
+            marking: '+4 for correct, -1 for incorrect', website: '#', difficulty: 'Moderate'
+        };
+    }
+
+    function populateExamUI(e) {
+        document.getElementById('e-title').textContent = e.title;
+        document.getElementById('a-title').textContent = 'About ' + e.title;
+        document.getElementById('e-sub').textContent = e.type + ' • ' + e.stream;
+        document.getElementById('e-desc').textContent = e.desc;
+        document.getElementById('a-desc').textContent = e.desc;
+        document.getElementById('e-tags').innerHTML = `<span>${e.stream}</span><span>${e.type}</span><span>${e.difficulty}</span>`;
+        document.getElementById('d-app-start').textContent = e.regStart;
+        document.getElementById('d-app-end').textContent = e.regEnd;
+        document.getElementById('d-exam').textContent = e.examDate;
+        document.getElementById('d-result').textContent = e.resultDate;
+        document.getElementById('d-fee').textContent = e.fee;
+        document.getElementById('i-type').textContent = e.type;
+        document.getElementById('i-format').textContent = e.format;
+        document.getElementById('i-stream').textContent = e.stream;
+        document.getElementById('i-body').textContent = e.body;
+        document.getElementById('i-duration').textContent = e.duration;
+        document.getElementById('i-marks').textContent = e.totalMarks;
+        document.getElementById('pat-mode').textContent = e.format;
+        document.getElementById('pat-dur').textContent = e.duration;
+        document.getElementById('pat-mark').textContent = e.marking;
+        if (e.website && e.website !== '#') document.getElementById('off-link').href = e.website;
+        document.title = e.title + ' - Admission Sphere';
+
+        document.getElementById('loader').style.display = 'none';
+        document.getElementById('exam-ui').style.display = 'block';
+    }
+
+    function setupTabs() {
+        const tabLinks = document.querySelectorAll('.nav-tabs a');
+        const tabContents = document.querySelectorAll('.tab-content');
+        tabLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = link.getAttribute('data-target');
+                if (!targetId) return;
+                tabLinks.forEach(t => t.classList.remove('active'));
+                tabContents.forEach(tc => tc.classList.remove('active'));
+                link.classList.add('active');
+                document.getElementById(targetId).classList.add('active');
+            });
+        });
+    }
+    </script>
+</body>
+</html>

@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Admission Sphere</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/student.css">
+    <script src="https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+    <script src="js/supabase-config.js"></script>
+    <style>
+        .mc-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem;margin-bottom:1rem;}
+        .mc-card{border:1px solid var(--border-color);border-radius:8px;padding:1rem;display:flex;align-items:center;gap:1rem;justify-content:space-between;}
+        .mc-card-left{display:flex;align-items:center;gap:1rem;}
+        .mc-logo{width:40px;height:40px;border-radius:8px;background:#f8fafc;border:1px solid #e2e8f0;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+        .doc-row{border:1px solid #e2e8f0;border-radius:8px;padding:0.8rem;display:flex;align-items:center;justify-content:space-between;transition:0.2s;}
+        .doc-row:hover{border-color:#d34628;}
+        .app-card{border:1px solid var(--border-color);border-radius:10px;padding:1.2rem;margin-bottom:1rem;transition:0.2s;}
+        .app-card:hover{box-shadow:0 4px 12px rgba(0,0,0,0.06);}
+        .status-badge{padding:0.3rem 0.8rem;border-radius:20px;font-size:0.75rem;font-weight:600;}
+        .status-submitted{background:#dbeafe;color:#1d4ed8;}
+        .status-draft{background:#f3f4f6;color:#6b7280;}
+        .status-shortlisted{background:#fef3c7;color:#92400e;}
+        .status-selected{background:#d1fae5;color:#065f46;}
+        .status-rejected{background:#fee2e2;color:#991b1b;}
+        .profile-progress{width:100%;height:8px;background:#f1f5f9;border-radius:4px;overflow:hidden;margin:0.5rem 0;}
+        .profile-progress-bar{height:100%;background:linear-gradient(90deg,#d34628,#ef4444);border-radius:4px;transition:width 0.5s;}
+        .upload-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:9999;justify-content:center;align-items:center;padding:1rem;backdrop-filter:blur(4px);}
+        .upload-overlay.active{display:flex;}
+        .upload-modal{background:white;border-radius:12px;width:100%;max-width:420px;padding:2rem;position:relative;}
+        .dash-link{display:flex;align-items:center;gap:0.6rem;padding:0.8rem;border:1px solid #e2e8f0;border-radius:8px;color:var(--text-dark);font-weight:500;font-size:0.9rem;transition:0.2s;}
+        .dash-link:hover{background:#fff2ec;border-color:#fed7aa;}
+        .dash-link i{color:#d34628;font-size:1.1rem;}
+        @media(max-width:768px){
+            #stat-cards{grid-template-columns:1fr 1fr !important;}
+            div[style*="grid-template-columns:1fr 1fr"]{grid-template-columns:1fr !important;}
+        }
+        @media(max-width:500px){
+            #stat-cards{grid-template-columns:1fr !important;}
+        }
+    </style>
+</head>
+<body>
+    <!-- Upload Modal -->
+    <div class="upload-overlay" id="uploadOverlay">
+        <div class="upload-modal">
+            <button onclick="closeUploadModal()" style="position:absolute;top:1rem;right:1rem;border:none;background:#f1f5f9;width:30px;height:30px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;"><i class="ri-close-line"></i></button>
+            <h3 style="margin-bottom:0.5rem;"><i class="ri-upload-cloud-2-line" style="color:#d34628;"></i> Upload Document</h3>
+            <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:1.5rem;" id="upload-doc-label">Select a file to upload</p>
+            <input type="file" id="doc-file-input" accept=".pdf,.jpg,.jpeg,.png,.webp" style="width:100%;margin-bottom:1rem;">
+            <p style="font-size:0.75rem;color:var(--text-muted);margin-bottom:1rem;">Accepted: PDF, JPG, PNG (max 5MB)</p>
+            <input type="hidden" id="doc-type-input">
+            <button onclick="handleDocUpload()" class="btn-primary-st" style="width:100%;justify-content:center;" id="upload-btn"><i class="ri-upload-2-line"></i> Upload</button>
+        </div>
+    </div>
+
+    <nav class="navbar" style="padding:1rem 0;background:white;border-bottom:1px solid #eee;">
+        <div class="nav-container" style="max-width:1500px;display:flex;align-items:center;width:100%;">
+            <a href="index.html" class="nav-logo" style="display:inline-flex;align-items:center;gap:0.5rem;margin-right:2rem;">
+                <div class="logo-box" style="width:36px;height:36px;font-size:1.1rem;background:#d34628;">as</div>
+                <span style="font-weight:600;color:var(--text-dark);font-size:1.1rem;">Admission Sphere</span>
+            </a>
+            <a href="index.html" style="color:var(--text-dark);display:flex;align-items:center;gap:0.4rem;font-weight:600;font-size:0.95rem;">
+                <i class="ri-arrow-left-line"></i> Back to Home
+            </a>
+            <div style="margin-left:auto;display:flex;gap:1.5rem;">
+                <a href="#" id="signout-btn" style="color:var(--text-dark);display:flex;align-items:center;gap:0.4rem;font-weight:500;"><i class="ri-logout-box-r-line"></i> Sign Out</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Header -->
+    <div style="background:linear-gradient(135deg,#1e293b 0%,#334155 100%);padding:2.5rem 0;">
+        <div style="max-width:1200px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+            <div>
+                <h1 style="font-size:1.8rem;font-weight:700;color:white;margin-bottom:0.3rem;" id="dash-greeting">Student Dashboard</h1>
+                <p style="color:#94a3b8;font-size:0.95rem;">Your admission journey at a glance</p>
+            </div>
+            <div style="display:flex;gap:0.8rem;flex-wrap:wrap;">
+                <a href="edit-profile.html" style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);color:white;padding:0.5rem 1.2rem;border-radius:8px;font-size:0.9rem;font-weight:500;display:inline-flex;align-items:center;gap:0.4rem;transition:0.2s;backdrop-filter:blur(4px);"><i class="ri-user-settings-line"></i> Edit Profile</a>
+                <a href="colleges.html" style="background:#d34628;color:white;padding:0.5rem 1.2rem;border-radius:8px;font-size:0.9rem;font-weight:500;display:inline-flex;align-items:center;gap:0.4rem;border:none;"><i class="ri-search-line"></i> Browse Colleges</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Warning -->
+    <div style="max-width:1200px;margin:0 auto;padding:0 1.5rem;">
+        <div id="profile-warning" style="display:none;margin-top:1.5rem;background:linear-gradient(90deg,#fff7ed,#fff1e6);border:1px solid #fed7aa;border-radius:12px;padding:1.2rem 1.5rem;">
+            <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
+                <div style="flex:1;min-width:200px;">
+                    <h4 style="font-weight:600;color:#92400e;margin-bottom:0.3rem;display:flex;align-items:center;gap:0.4rem;"><i class="ri-error-warning-line"></i> Complete Your Profile</h4>
+                    <p style="color:#a16207;font-size:0.85rem;margin-bottom:0.5rem;" id="profile-missing-text">Add your details to apply to colleges.</p>
+                    <div class="profile-progress"><div class="profile-progress-bar" id="profile-bar" style="width:0%"></div></div>
+                    <span style="font-size:0.75rem;color:#a16207;" id="profile-pct-text">0% complete</span>
+                </div>
+                <a href="edit-profile.html" style="background:#d34628;color:white;padding:0.5rem 1.2rem;border-radius:8px;font-size:0.85rem;font-weight:500;white-space:nowrap;">Complete Profile →</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stat Cards -->
+    <div style="max-width:1200px;margin:1.5rem auto;padding:0 1.5rem;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;" id="stat-cards">
+            <div style="background:white;border:1px solid #e2e8f0;border-radius:12px;padding:1.2rem;display:flex;align-items:center;gap:1rem;">
+                <div style="width:44px;height:44px;border-radius:10px;background:#dbeafe;display:flex;align-items:center;justify-content:center;"><i class="ri-file-list-3-line" style="color:#2563eb;font-size:1.3rem;"></i></div>
+                <div><p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:0.1rem;">Applications</p><h3 style="font-size:1.5rem;font-weight:700;" id="stat-apps">0</h3></div>
+            </div>
+            <div style="background:white;border:1px solid #e2e8f0;border-radius:12px;padding:1.2rem;display:flex;align-items:center;gap:1rem;">
+                <div style="width:44px;height:44px;border-radius:10px;background:#dcfce7;display:flex;align-items:center;justify-content:center;"><i class="ri-folder-3-line" style="color:#16a34a;font-size:1.3rem;"></i></div>
+                <div><p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:0.1rem;">Documents</p><h3 style="font-size:1.5rem;font-weight:700;" id="stat-docs">0</h3></div>
+            </div>
+            <div style="background:white;border:1px solid #e2e8f0;border-radius:12px;padding:1.2rem;display:flex;align-items:center;gap:1rem;">
+                <div style="width:44px;height:44px;border-radius:10px;background:#fef3c7;display:flex;align-items:center;justify-content:center;"><i class="ri-book-open-line" style="color:#d97706;font-size:1.3rem;"></i></div>
+                <div><p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:0.1rem;">Academic</p><h3 style="font-size:1.5rem;font-weight:700;" id="stat-acad">—</h3></div>
+            </div>
+            <div style="background:white;border:1px solid #e2e8f0;border-radius:12px;padding:1.2rem;display:flex;align-items:center;gap:1rem;">
+                <div style="width:44px;height:44px;border-radius:10px;background:#fce7f3;display:flex;align-items:center;justify-content:center;"><i class="ri-shield-check-line" style="color:#db2777;font-size:1.3rem;"></i></div>
+                <div><p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:0.1rem;">Profile</p><h3 style="font-size:1.5rem;font-weight:700;" id="stat-profile">—</h3></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div style="max-width:1200px;margin:0 auto 3rem;padding:0 1.5rem;">
+        <!-- Applications (Full Width) -->
+        <div style="background:white;border:1px solid #e2e8f0;border-radius:12px;padding:1.5rem;margin-bottom:1.5rem;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+                <h3 style="font-size:1.1rem;font-weight:600;display:flex;align-items:center;gap:0.5rem;"><i class="ri-file-list-3-line" style="color:#d34628;"></i> My Applications <span id="app-count-badge" style="background:#f1f5f9;padding:0.15rem 0.5rem;border-radius:10px;font-size:0.75rem;margin-left:0.3rem;">0</span></h3>
+                <a href="colleges.html" style="color:#d34628;font-size:0.85rem;font-weight:500;">Browse Colleges →</a>
+            </div>
+            <div id="applications-container">
+                <div style="text-align:center;padding:2rem;color:var(--text-muted);"><i class="ri-loader-4-line ri-spin" style="font-size:1.5rem;"></i><p>Loading applications...</p></div>
+            </div>
+        </div>
+
+        <!-- Two Column: Documents + Quick Links -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;">
+            <!-- Personal Drive -->
+            <div style="background:white;border:1px solid #e2e8f0;border-radius:12px;padding:1.5rem;">
+                <h3 style="font-size:1.1rem;font-weight:600;display:flex;align-items:center;gap:0.5rem;margin-bottom:0.3rem;"><i class="ri-folder-info-line" style="color:#d34628;"></i> Personal Drive</h3>
+                <p style="color:var(--text-muted);font-size:0.8rem;margin-bottom:1rem;">Upload documents for admission applications.</p>
+                <div style="display:flex;flex-direction:column;gap:0.6rem;" id="documents-container">
+                    <div style="text-align:center;padding:1rem;color:var(--text-muted);"><i class="ri-loader-4-line ri-spin"></i> Loading...</div>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div style="background:white;border:1px solid #e2e8f0;border-radius:12px;padding:1.5rem;">
+                <h3 style="font-size:1.1rem;font-weight:600;display:flex;align-items:center;gap:0.5rem;margin-bottom:1rem;"><i class="ri-compass-3-line" style="color:#d34628;"></i> Quick Links</h3>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.8rem;">
+                    <a href="colleges.html" class="dash-link"><i class="ri-building-line"></i> Colleges</a>
+                    <a href="courses.html" class="dash-link"><i class="ri-book-open-line"></i> Courses</a>
+                    <a href="exams.html" class="dash-link"><i class="ri-file-text-line"></i> Exams</a>
+                    <a href="edit-profile.html" class="dash-link"><i class="ri-user-settings-line"></i> Profile</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="js/main.js"></script>
+    <script>
+    var DOC_TYPES = [
+        { type: 'aadhar', label: 'Aadhar Card', icon: 'ri-bank-card-line' },
+        { type: 'pan', label: 'PAN Card', icon: 'ri-bank-card-2-line' },
+        { type: 'marksheet_10th', label: '10th Marksheet', icon: 'ri-file-text-line' },
+        { type: 'marksheet_12th', label: '12th Marksheet', icon: 'ri-file-text-line' },
+        { type: 'ews', label: 'EWS Certificate (Optional)', icon: 'ri-file-shield-line' }
+    ];
+
+    var currentUser = null;
+
+    async function initDashboard() {
+        var sess = await supabase.auth.getSession();
+        if (!sess || !sess.data || !sess.data.session) { window.location.href = 'signin.html'; return; }
+        currentUser = sess.data.session.user;
+        
+        // Greeting
+        var profileRes = await supabase.from('users').select('*').eq('id', currentUser.id).single();
+        var profile = profileRes.data;
+        var name = (profile && profile.full_name) ? profile.full_name : currentUser.email.split('@')[0];
+        document.getElementById('dash-greeting').textContent = 'Hello, ' + name;
+        
+        // Profile completion check
+        checkProfileCompletion(profile);
+        
+        await loadApplications();
+        await loadDocuments();
+        
+        // Populate stat cards
+        try {
+            var acadRes = await supabase.from('academic_details').select('id').eq('user_id', currentUser.id);
+            var acadCount = (acadRes.data || []).length;
+            document.getElementById('stat-acad').textContent = acadCount > 0 ? acadCount : '—';
+        } catch(e) {}
+        document.getElementById('stat-profile').textContent = (profile && profile.profile_complete) ? '✓' : '—';
+    }
+
+    function checkProfileCompletion(profile) {
+        var required = ['full_name','phone','date_of_birth','gender','city','state','pincode'];
+        var missing = [];
+        required.forEach(function(f) {
+            if (!profile || !profile[f] || profile[f].toString().trim() === '') {
+                missing.push(f.replace('_',' ').replace(/\b\w/g, function(l){ return l.toUpperCase(); }));
+            }
+        });
+        
+        if (missing.length > 0) {
+            var pct = Math.round(((required.length - missing.length) / required.length) * 100);
+            var warning = document.getElementById('profile-warning');
+            warning.style.display = 'block';
+            document.getElementById('profile-bar').style.width = pct + '%';
+            document.getElementById('profile-pct-text').textContent = pct + '% complete';
+            document.getElementById('profile-missing-text').textContent = 'Missing: ' + missing.join(', ');
+        }
+    }
+
+    async function loadApplications() {
+        var container = document.getElementById('applications-container');
+        try {
+            var result = await supabase
+                .from('applications')
+                .select('*, colleges(name, city, state), courses(name)')
+                .eq('user_id', currentUser.id)
+                .order('application_date', { ascending: false });
+            
+            var data = result.data;
+            var error = result.error;
+            if (error) { console.error('Applications query error:', error); throw error; }
+            
+            document.getElementById('app-count-badge').textContent = (data || []).length;
+            var statApps = document.getElementById('stat-apps');
+            if (statApps) statApps.textContent = (data || []).length;
+            
+            if (!data || data.length === 0) {
+                container.innerHTML = '<div style="text-align:center;padding:2rem;color:var(--text-muted);"><i class="ri-inbox-line" style="font-size:2rem;display:block;margin-bottom:0.5rem;"></i>No applications yet.<br><a href="colleges.html" style="color:#d34628;font-weight:600;">Start applying to colleges →</a></div>';
+                return;
+            }
+            
+            container.innerHTML = data.map(function(app) {
+                var statusClass = 'status-' + (app.application_status || 'draft');
+                var collegeName = (app.colleges && app.colleges.name) ? app.colleges.name : 'College';
+                var courseName = (app.courses && app.courses.name) ? app.courses.name : 'Course';
+                var appDate = app.application_date ? new Date(app.application_date).toLocaleDateString('en-IN') : (app.created_at ? new Date(app.created_at).toLocaleDateString('en-IN') : 'N/A');
+                return '<div class="app-card">' +
+                    '<div style="display:flex;justify-content:space-between;align-items:flex-start;">' +
+                        '<div>' +
+                            '<h4 style="font-weight:600;color:var(--text-dark);margin-bottom:0.3rem;">' + collegeName + '</h4>' +
+                            '<p style="color:var(--text-muted);font-size:0.9rem;">' + courseName + '</p>' +
+                        '</div>' +
+                        '<span class="status-badge ' + statusClass + '">' + (app.application_status || 'draft').replace('_',' ').toUpperCase() + '</span>' +
+                    '</div>' +
+                    '<div style="display:flex;gap:1.5rem;margin-top:0.8rem;font-size:0.85rem;color:var(--text-muted);">' +
+                        '<span><i class="ri-calendar-line"></i> Applied: ' + appDate + '</span>' +
+                    '</div>' +
+                '</div>';
+            }).join('');
+        } catch (err) {
+            console.error('Load applications error:', err);
+            container.innerHTML = '<div style="text-align:center;padding:2rem;color:var(--text-muted);"><i class="ri-inbox-line" style="font-size:2rem;display:block;margin-bottom:0.5rem;"></i>No applications yet.<br><a href="colleges.html" style="color:#d34628;font-weight:600;">Browse colleges →</a></div>';
+        }
+    }
+
+    async function loadDocuments() {
+        var container = document.getElementById('documents-container');
+        try {
+            var result = await supabase.from('user_documents').select('*').eq('user_id', currentUser.id);
+            var docs = result.data;
+            
+            var uploadedMap = {};
+            (docs || []).forEach(function(d) { uploadedMap[d.document_type] = d; });
+            var statDocs = document.getElementById('stat-docs');
+            if (statDocs) statDocs.textContent = (docs || []).length;
+            
+            container.innerHTML = DOC_TYPES.map(function(dt) {
+                var doc = uploadedMap[dt.type];
+                var isUploaded = !!doc;
+                var iconBg = isUploaded ? 'background:#dcfce7;color:#16a34a;' : 'background:#f1f5f9;color:var(--text-muted);';
+                var statusText = isUploaded ? '<span style="font-size:0.75rem;color:#16a34a;">Uploaded</span>' : '<span style="font-size:0.75rem;color:#dc2626;">Missing</span>';
+                var actionBtn = isUploaded
+                    ? '<div style="display:flex;gap:0.5rem;">' +
+                        '<button class="btn-outline-st" style="padding:0.2rem 0.5rem;font-size:0.8rem;" onclick="viewDocument(\'' + dt.type + '\')">View</button>' +
+                        '<button class="btn-outline-st" style="padding:0.2rem 0.5rem;font-size:0.8rem;color:#dc2626;border-color:#fecaca;" onclick="deleteDocument(\'' + dt.type + '\')"><i class="ri-delete-bin-line"></i></button>' +
+                       '</div>'
+                    : '<button class="btn-outline-st" style="padding:0.2rem 0.5rem;font-size:0.8rem;" onclick="openUploadModal(\'' + dt.type + '\',\'' + dt.label + '\')">Add</button>';
+                
+                return '<div class="doc-row">' +
+                    '<div style="display:flex;align-items:center;gap:0.8rem;">' +
+                        '<div style="' + iconBg + 'width:36px;height:36px;border-radius:6px;display:flex;align-items:center;justify-content:center;">' +
+                            '<i class="' + (isUploaded ? 'ri-checkbox-circle-fill' : 'ri-file-text-line') + '"></i>' +
+                        '</div>' +
+                        '<div>' +
+                            '<div style="font-size:0.9rem;font-weight:600;color:var(--text-dark);">' + dt.label + '</div>' +
+                            statusText +
+                        '</div>' +
+                    '</div>' +
+                    actionBtn +
+                '</div>';
+            }).join('');
+        } catch (err) {
+            console.error('Load docs error:', err);
+            container.innerHTML = '<p style="color:var(--text-muted);text-align:center;">Failed to load documents.</p>';
+        }
+    }
+
+    function openUploadModal(docType, docLabel) {
+        document.getElementById('doc-type-input').value = docType;
+        document.getElementById('upload-doc-label').textContent = 'Upload your ' + docLabel;
+        document.getElementById('doc-file-input').value = '';
+        document.getElementById('uploadOverlay').classList.add('active');
+    }
+    function closeUploadModal() { document.getElementById('uploadOverlay').classList.remove('active'); }
+
+    async function handleDocUpload() {
+        var fileInput = document.getElementById('doc-file-input');
+        var docType = document.getElementById('doc-type-input').value;
+        var file = fileInput.files[0];
+        if (!file) { alert('Please select a file'); return; }
+        if (file.size > 5 * 1024 * 1024) { alert('File must be under 5MB'); return; }
+
+        var btn = document.getElementById('upload-btn');
+        btn.disabled = true;
+        btn.innerHTML = '<i class="ri-loader-4-line ri-spin"></i> Uploading...';
+
+        try {
+            var ext = file.name.split('.').pop();
+            var path = currentUser.id + '/' + docType + '.' + ext;
+            await supabase.storage.from('user-documents').upload(path, file, { upsert: true, cacheControl: '3600' });
+
+            await supabase.from('user_documents').upsert({
+                user_id: currentUser.id,
+                document_type: docType,
+                file_name: file.name,
+                file_path: path,
+                file_size: file.size,
+                mime_type: file.type
+            }, { onConflict: 'user_id,document_type' });
+
+            alert('Document uploaded successfully!');
+            closeUploadModal();
+            await loadDocuments();
+        } catch (err) {
+            console.error('Upload error:', err);
+            alert('Upload failed: ' + err.message);
+        } finally {
+            btn.disabled = false;
+            btn.innerHTML = '<i class="ri-upload-2-line"></i> Upload';
+        }
+    }
+
+    async function viewDocument(docType) {
+        try {
+            var res = await supabase.from('user_documents').select('file_path').eq('user_id', currentUser.id).eq('document_type', docType).single();
+            if (res.data) {
+                var urlRes = await supabase.storage.from('user-documents').createSignedUrl(res.data.file_path, 3600);
+                if (urlRes.data && urlRes.data.signedUrl) window.open(urlRes.data.signedUrl, '_blank');
+                else alert('Could not generate download link');
+            }
+        } catch (err) { alert('Failed to open document'); }
+    }
+
+    async function deleteDocument(docType) {
+        if (!confirm('Delete this document?')) return;
+        try {
+            var res = await supabase.from('user_documents').select('file_path').eq('user_id', currentUser.id).eq('document_type', docType).single();
+            if (res.data) {
+                await supabase.storage.from('user-documents').remove([res.data.file_path]);
+                await supabase.from('user_documents').delete().eq('user_id', currentUser.id).eq('document_type', docType);
+                alert('Document deleted');
+                await loadDocuments();
+            }
+        } catch (err) { alert('Failed to delete'); }
+    }
+
+    // Sign out
+    document.getElementById('signout-btn').addEventListener('click', async function(e) {
+        e.preventDefault();
+        await supabase.auth.signOut();
+        localStorage.clear();
+        window.location.href = 'index.html';
+    });
+
+    document.addEventListener('DOMContentLoaded', initDashboard);
+    </script>
+</body>
+</html>

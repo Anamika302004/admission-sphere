@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Colleges - Admission Sphere</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/colleges.css">
+</head>
+<body class="bg-light">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <div class="logo-box">as</div>
+                <div style="display:flex; flex-direction:column; margin-left:10px;">
+                    <span style="font-weight:700; color:var(--text-dark); line-height:1; font-size:1.1rem;">Admission Sphere</span>
+                    <span style="font-size:0.75rem; color:var(--text-muted); line-height:1; margin-top:0.2rem;">gateway to higher education</span>
+                </div>
+            </a>
+            <div class="nav-links">
+                <a href="colleges.html" class="nav-link text-primary">Colleges</a>
+                <a href="courses.html" class="nav-link">Courses</a>
+                <a href="exams.html" class="nav-link">Exams</a>
+            </div>
+            <div class="nav-search">
+                <i class="ri-search-line search-icon"></i>
+                <input type="text" id="global-search-input" placeholder="Search colleges, courses, exams...">
+                <button id="global-search-btn" class="search-btn">Search</button>
+            </div>
+            <div class="nav-actions">
+                <a href="dashboard.html" class="nav-signin" style="display:flex; align-items:center; gap:0.4rem;"><i class="ri-user-line"></i> Profile</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header-soft">
+        <h1 class="page-header-title">
+            Find Your <span class="text-primary">Perfect College</span>
+        </h1>
+        <p class="page-header-desc">
+            Explore thousands of colleges across India with detailed information about courses, fees, placements, and more.
+        </p>
+    </div>
+
+    <!-- Main Layout -->
+    <div class="colleges-layout">
+        
+        <!-- Sidebar -->
+        <aside class="colleges-sidebar">
+            <h3 style="font-size:1.2rem; display:flex; align-items:center; gap:0.5rem; margin-bottom:1.5rem;">
+                <i class="ri-filter-3-line text-primary"></i> Filters
+            </h3>
+
+            <div class="filter-box" style="background:#fff2ec; border:1px solid #ffe6dc; display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-weight:600; display:flex; align-items:center; gap:0.5rem;"><i class="ri-trophy-line text-primary"></i> Show Premier Colleges</span>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="premier-toggle" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="filter-box" style="margin-top:1.5rem; background:white; border:1px solid var(--border-color);">
+                <div style="display:flex; justify-content:space-between; align-items:center; cursor:pointer; margin-bottom:1rem;">
+                    <span style="font-weight:600; display:flex; align-items:center; gap:0.5rem;"><span style="color:var(--primary-color);">●</span> Specialization/Streams</span>
+                    <i class="ri-arrow-up-s-line"></i>
+                </div>
+                <div class="sidebar-search">
+                    <i class="ri-search-line"></i>
+                    <input type="text" placeholder="Search streams...">
+                </div>
+                
+                <div class="filter-list">
+                    <label class="custom-radio">
+                        <input type="radio" name="stream" value="Science">
+                        <span class="radio-mark"></span>
+                        Science
+                    </label>
+                    <label class="custom-radio">
+                        <input type="radio" name="stream" value="Commerce">
+                        <span class="radio-mark"></span>
+                        Commerce
+                    </label>
+                    <label class="custom-radio">
+                        <input type="radio" name="stream" value="Arts">
+                        <span class="radio-mark"></span>
+                        Arts
+                    </label>
+                    <label class="custom-radio">
+                        <input type="radio" name="stream" value="Computer Science">
+                        <span class="radio-mark"></span>
+                        Computer Science
+                    </label>
+                    <label class="custom-radio">
+                        <input type="radio" name="stream" value="Management">
+                        <span class="radio-mark"></span>
+                        Management
+                    </label>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Right Content -->
+        <main class="colleges-content">
+            <p id="total-colleges-count" style="color:var(--text-muted); margin-bottom:1rem; font-size:1.05rem;">Showing colleges</p>
+            
+            <div id="premier-heading" style="display:flex; align-items:center; gap:1rem; margin-bottom:1.5rem;">
+                <h2 style="font-size:1.8rem; font-weight:800; display:flex; align-items:center; gap:0.5rem; color:var(--text-dark);">
+                    <i class="ri-trophy-line text-primary"></i> Top Premier Colleges
+                </h2>
+                <span style="background:var(--bg-light); padding:0.2rem 0.8rem; border-radius:12px; font-weight:700; font-size:0.9rem;">14</span>
+            </div>
+
+            <!-- College Cards Grid (Horizonal layout emulation) -->
+            <div id="premier-content" class="premier-grid">
+                
+                <!-- Card 1 -->
+                <div class="college-card-new">
+                    <div class="cc-header">
+                        <div class="cc-logo" style="background:#0a2940; border-radius:8px;"><img src="https://ui-avatars.com/api/?name=Amity+University&background=0a2940&color=fff&size=128&rounded=false" style="width:100%; height:100%; object-fit:cover; border-radius:6px;" alt="logo"></div>
+                        <div class="cc-badge bg-orange-light text-primary"><i class="ri-trophy-fill"></i> Premier <i class="ri-add-line"></i></div>
+                    </div>
+                    <div class="cc-stats mb-1 text-muted" style="font-size:0.85rem; font-weight:600;"><span style="color:#dc2626;">#151</span> <span style="color:#eab308; margin-left:10px;">★</span> 4.0</div>
+                    <h3 class="cc-title">Amity University, Mumbai (AMITYM)</h3>
+                    <p class="cc-location"><i class="ri-map-pin-line text-primary"></i> Mumbai, Maharashtra</p>
+                    <div class="cc-tags">
+                        <span>Engineering</span>
+                        <span>Science</span>
+                        <span class="bg-gray">+15</span>
+                    </div>
+                    <button class="btn-outline w-100" onclick="window.location.href='college-details.html?name=Amity University, Mumbai'"><i class="ri-eye-line"></i> View Details</button>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="college-card-new">
+                    <div class="cc-header">
+                        <div class="cc-logo" style="background:white; border:1px solid #ddd; border-radius:8px;"><img src="https://ui-avatars.com/api/?name=Alliance+University&background=random&color=fff&size=128&rounded=false" style="width:100%; height:100%; object-fit:cover; border-radius:6px;" alt="logo"></div>
+                        <div class="cc-badge bg-orange-light text-primary"><i class="ri-trophy-fill"></i> Premier <i class="ri-add-line"></i></div>
+                    </div>
+                    <div class="cc-stats mb-1 text-muted" style="font-size:0.85rem; font-weight:600;"><span style="color:#eab308;">★</span> 4.0</div>
+                    <h3 class="cc-title">Alliance University - (AUB)</h3>
+                    <p class="cc-location"><i class="ri-map-pin-line text-primary"></i> Bangalore, Karnataka</p>
+                    <div class="cc-tags">
+                        <span>Engineering</span>
+                        <span>Management</span>
+                        <span class="bg-gray">+4</span>
+                    </div>
+                    <button class="btn-outline w-100" onclick="window.location.href='college-details.html?name=Alliance University'"><i class="ri-eye-line"></i> View Details</button>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="college-card-new">
+                    <div class="cc-header">
+                        <div class="cc-logo" style="background:white; border:1px solid #ddd; border-radius:8px;"><img src="https://ui-avatars.com/api/?name=CV+Raman+University&background=random&color=fff&size=128&rounded=false" style="width:100%; height:100%; object-fit:cover; border-radius:6px;" alt="logo"></div>
+                        <div class="cc-badge bg-orange-light text-primary"><i class="ri-trophy-fill"></i> Premier <i class="ri-add-line"></i></div>
+                    </div>
+                    <div class="cc-stats mb-1 text-muted" style="font-size:0.85rem; font-weight:600;"><span style="color:#eab308;">★</span> 4.0</div>
+                    <h3 class="cc-title">C. V. Raman Global University</h3>
+                    <p class="cc-location"><i class="ri-map-pin-line text-primary"></i> Bhubaneswar, Odisha</p>
+                    <div class="cc-tags">
+                        <span>Arts/Humanities</span>
+                        <span>Biotechnology</span>
+                        <span class="bg-gray">+5</span>
+                    </div>
+                    <button class="btn-outline w-100" onclick="window.location.href='college-details.html?name=C. V. Raman Global University'"><i class="ri-eye-line"></i> View Details</button>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="college-card-new">
+                    <div class="cc-header">
+                        <div class="cc-logo" style="background:white; border:1px solid #ddd; border-radius:8px;"><img src="https://ui-avatars.com/api/?name=Centurion+University&background=random&color=fff&size=128&rounded=false" style="width:100%; height:100%; object-fit:cover; border-radius:6px;" alt="logo"></div>
+                        <div class="cc-badge bg-orange-light text-primary"><i class="ri-trophy-fill"></i> Premier <i class="ri-add-line"></i></div>
+                    </div>
+                    <div class="cc-stats mb-1 text-muted" style="font-size:0.85rem; font-weight:600;"><span style="color:#dc2626;">#300</span> <span style="color:#eab308; margin-left:10px;">★</span> 5.0</div>
+                    <h3 class="cc-title">Centurion University of Technology and Management...</h3>
+                    <p class="cc-location"><i class="ri-map-pin-line text-primary"></i> Bhubaneswar, Odisha</p>
+                    <div class="cc-tags">
+                        <span>Engineering</span>
+                        <span>Commerce</span>
+                        <span class="bg-gray">+3</span>
+                    </div>
+                    <button class="btn-outline w-100" onclick="window.location.href='college-details.html?name=Centurion University'"><i class="ri-eye-line"></i> View Details</button>
+                </div>
+            </div>
+            
+            <!-- Dataset Simulation Load Location -->
+            <div id="dataset-results" style="margin-top: 3rem;">
+               <div id="dataset-grid" class="premier-grid"></div>
+               <div id="pagination-controls" style="margin-top: 2rem;"></div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+    <script>
+        // Loading the 1000+ Kaggle-style CSV dataset
+        function loadMassiveDataset() {
+            Papa.parse("data/simulated_colleges.csv", {
+                download: true,
+                header: true,
+                complete: function(results) {
+                    console.log(`Successfully loaded ${results.data.length} colleges from CSV!`);
+                    
+                    const datasetGrid = document.getElementById('dataset-grid');
+                    
+                    if(results.data && results.data.length > 0) {
+                        
+                        // Set up Global Pagination States
+                        window.originalColleges = results.data.filter(c => c.College_Name);
+                        window.allColleges = window.originalColleges.slice();
+                        window.currentPage = 1;
+                        window.itemsPerPage = 10;
+                        
+                        // Custom images disabled to remove outside images
+                        
+                        // Scope render engine to window
+                        window.renderPage = function() {
+                            const datasetGrid = document.getElementById('dataset-grid');
+                            // compute bounds
+                            const startIndex = (window.currentPage - 1) * window.itemsPerPage;
+                            let endIndex = window.currentPage * window.itemsPerPage;
+                            if (endIndex > window.allColleges.length) endIndex = window.allColleges.length;
+                            
+                            const collegesToRender = window.allColleges.slice(startIndex, endIndex);
+                            
+                            let htmlBuffer = "";
+                            collegesToRender.forEach(college => {
+                                const searchName = college.College_Name;
+
+                                // Parse the piping separated tags from our CSV
+                                const tags = college.Tags ? college.Tags.split('|').map(t => `<span>${t}</span>`).join('') : '';
+
+                                htmlBuffer += `
+                                <div class="college-card-new" style="padding: 0; overflow: hidden; display: flex; flex-direction: column;">
+                                    <div class="cc-banner" style="width: 100%; height: 100px; background: linear-gradient(135deg, var(--bg-light) 0%, #e2e8f0 100%);"></div>
+                                    <div style="padding: 1.5rem; display: flex; flex-direction: column; flex: 1;">
+                                        <div class="cc-header" style="margin-top: -40px; margin-bottom: 0.5rem; display: flex; justify-content: space-between; align-items: flex-end;">
+                                            <div class="cc-logo" style="background: white; border: 2px solid white; padding: 2px; height: 60px; width: 60px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); border-radius: 8px;">
+                                                <img src="https://ui-avatars.com/api/?name=${encodeURIComponent(searchName)}&background=random&color=fff&size=128&rounded=true" style="width: 100%; height: 100%; object-fit: cover; border-radius: 6px;">
+                                            </div>
+                                            <div class="cc-badge bg-orange-light text-primary" style="margin-bottom: 5px;"><i class="ri-rocket-line"></i> ${college.Placement}</div>
+                                        </div>
+                                        <div class="cc-stats mb-1 text-muted" style="font-size:0.85rem; font-weight:600; display: flex; gap: 10px;">
+                                            <span><span style="color:#eab308;">★</span> ${college.Rating || "4.1"}</span>
+                                            <span>|</span>
+                                            <span><i class="ri-money-rupee-circle-line"></i> ${college.Fee}</span>
+                                        </div>
+                                        <h3 class="cc-title" style="font-size: 1.1rem; margin-top: 5px;">${college.College_Name}</h3>
+                                        <p class="cc-location"><i class="ri-map-pin-line text-primary"></i> ${college.City}</p>
+                                        <div class="cc-tags" style="margin-top: auto; padding-top: 10px;">
+                                            ${tags}
+                                        </div>
+                                        <button class="btn-outline w-100" style="margin-top: 15px;" onclick="window.location.href='college-details.html?name=' + encodeURIComponent('${college.College_Name.replace(/'/g, "\\'")}') + '&city=' + encodeURIComponent('${college.City.replace(/'/g, "\\'")}')">
+                                            <i class="ri-eye-line"></i> View Details
+                                        </button>
+                                    </div>
+                                </div>
+                                `;
+                            });
+
+                            datasetGrid.innerHTML = htmlBuffer;
+                            window.renderPaginationControls();
+                            
+                            // Update total colleges count
+                            const countEl = document.getElementById('total-colleges-count');
+                            if(countEl) {
+                                countEl.textContent = `Showing ${window.allColleges.length} colleges`;
+                            }
+                        }
+                        
+                        window.renderPaginationControls = function() {
+                            const paginationControls = document.getElementById('pagination-controls');
+                            const totalItems = window.allColleges.length;
+                            const totalPages = Math.ceil(totalItems / window.itemsPerPage);
+                            
+                            let pagesHtml = "";
+                            let startPage = Math.max(1, window.currentPage - 2);
+                            let endPage = Math.min(totalPages, window.currentPage + 2);
+                            
+                            for(let i=startPage; i<=endPage; i++) {
+                                if(i === window.currentPage) {
+                                    pagesHtml += `<button class="page-btn active" style="width:36px; height:36px; border-radius:50%; background:var(--primary-color); color:white; border:none; margin:0 5px; cursor:pointer;" onclick="changePage(${i})">${i}</button>`;
+                                } else {
+                                    pagesHtml += `<button class="page-btn" style="width:36px; height:36px; border-radius:50%; background:white; border:1px solid #ddd; margin:0 5px; cursor:pointer; color:var(--text-dark);" onclick="changePage(${i})">${i}</button>`;
+                                }
+                            }
+                            
+                            paginationControls.innerHTML = `
+                                <div style="display:flex; justify-content:space-between; align-items:center; width:100%; margin-top:2rem; padding-top:1rem; border-top:1px solid #efefef; color:var(--text-muted); font-size:0.95rem;">
+                                    <div>Showing ${(window.currentPage-1)*window.itemsPerPage + 1} to ${Math.min(window.currentPage*window.itemsPerPage, totalItems)} of ${totalItems} results</div>
+                                    <div style="display:flex; align-items:center; gap:10px;">
+                                        <label style="margin-right:15px; color:var(--text-dark); font-weight:500;">Per page: 
+                                            <select style="padding:4px 8px; border-radius:4px; border:1px solid #ddd; margin-left:5px; cursor:pointer;" onchange="changeItemsPerPage(this.value)">
+                                                <option value="10" ${window.itemsPerPage===10?'selected':''}>10</option>
+                                                <option value="20" ${window.itemsPerPage===20?'selected':''}>20</option>
+                                                <option value="50" ${window.itemsPerPage===50?'selected':''}>50</option>
+                                            </select>
+                                        </label>
+                                        <button style="background:none; border:none; cursor:pointer; font-size:1.5rem; color:var(--text-dark);" onclick="changePage(${window.currentPage-1})" ${window.currentPage===1?'disabled':''}><i class="ri-arrow-left-s-line"></i></button>
+                                        ${pagesHtml}
+                                        <button style="background:none; border:none; cursor:pointer; font-size:1.5rem; color:var(--text-dark);" onclick="changePage(${window.currentPage+1})" ${window.currentPage===totalPages?'disabled':''}><i class="ri-arrow-right-s-line"></i></button>
+                                    </div>
+                                </div>
+                            `;
+                        }
+
+                        window.changePage = function(page) {
+                            const totalPages = Math.ceil(window.allColleges.length / window.itemsPerPage);
+                            if(page >= 1 && page <= totalPages) {
+                                window.currentPage = page;
+                                window.renderPage();
+                                window.scrollTo({ top: document.querySelector('.colleges-content').offsetTop - 20, behavior: 'smooth' });
+                            }
+                        }
+
+                        window.changeItemsPerPage = function(val) {
+                            window.itemsPerPage = parseInt(val);
+                            window.currentPage = 1;
+                            window.renderPage();
+                        }
+                        
+                        // Parse incoming search queries from landing page
+                        const urlP = new URLSearchParams(window.location.search);
+                        const qPassed = urlP.get('q');
+                        if(qPassed) {
+                            const si = document.getElementById('global-search-input');
+                            if(si) si.value = qPassed;
+                        }
+                        
+                        // Fire engine ensuring filters apply safely
+                        setTimeout(() => {
+                            if(window.applyGlobalFilters) window.applyGlobalFilters();
+                            else window.renderPage();
+                        }, 50);
+                    }
+                }
+            });
+        }
+
+        // Trigger the dataset load on page ready
+        document.addEventListener('DOMContentLoaded', () => {
+            loadMassiveDataset();
+            
+            // Premier Colleges Toggle Logic
+            const premierToggle = document.getElementById('premier-toggle');
+            const premierHeading = document.getElementById('premier-heading');
+            const premierContent = document.getElementById('premier-content');
+            
+            if(premierToggle) {
+                premierToggle.addEventListener('change', (e) => {
+                    const isChecked = e.target.checked;
+                    if(premierHeading) premierHeading.style.display = isChecked ? 'flex' : 'none';
+                    if(premierContent) premierContent.style.display = isChecked ? '' : 'none';
+                });
+            }
+            
+            // Unified Filter Engine combining Search and Stream
+            window.applyGlobalFilters = function() {
+                if(!window.originalColleges) return;
+                
+                const searchInput = document.getElementById('global-search-input');
+                const query = searchInput ? searchInput.value.toLowerCase().trim() : "";
+                
+                const checkedRadio = document.querySelector('input[name="stream"]:checked');
+                const selectedStream = checkedRadio ? checkedRadio.value : null;
+
+                window.allColleges = window.originalColleges.filter(college => {
+                    const matchesSearch = !query || 
+                        (college.College_Name && college.College_Name.toLowerCase().includes(query)) || 
+                        (college.City && college.City.toLowerCase().includes(query)) ||
+                        (college.Tags && college.Tags.toLowerCase().includes(query));
+                        
+                    const matchesStream = !selectedStream || (college.Tags && college.Tags.includes(selectedStream));
+                    
+                    return matchesSearch && matchesStream;
+                });
+                
+                window.currentPage = 1;
+                if(window.renderPage) window.renderPage();
+            };
+
+            // Bind Search Handlers
+            const searchInput = document.getElementById('global-search-input');
+            const searchBtn = document.getElementById('global-search-btn');
+            if(searchBtn) searchBtn.addEventListener('click', window.applyGlobalFilters);
+            if(searchInput) {
+                searchInput.addEventListener('keyup', (e) => {
+                    if(e.key === 'Enter') window.applyGlobalFilters();
+                });
+                searchInput.addEventListener('input', window.applyGlobalFilters); // real-time
+            }
+
+            // Bind Stream Handlers
+            const streamRadios = document.querySelectorAll('input[name="stream"]');
+            streamRadios.forEach(radio => {
+                radio.addEventListener('change', window.applyGlobalFilters);
+            });
+        });
+    </script>
+</body>
+</html>

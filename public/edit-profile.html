@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile - Admission Sphere</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/student.css">
+    <script src="https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+    <script src="js/supabase-config.js"></script>
+    <style>
+        .inner-box{border:1px solid var(--border-color);border-radius:8px;padding:1.5rem;margin-bottom:1.5rem;background:#fbfbfc;}
+        .box-title-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;color:var(--text-muted);font-size:0.95rem;}
+        .btn-add{background:var(--primary-color);color:white;border:none;padding:0.4rem 1rem;border-radius:20px;font-size:0.85rem;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:0.3rem;}
+        .radio-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:1rem;margin-top:1rem;margin-bottom:2rem;}
+        #toast{visibility:hidden;min-width:250px;background-color:#10b981;color:#fff;text-align:center;border-radius:8px;padding:16px;position:fixed;z-index:1000;bottom:30px;left:50%;transform:translateX(-50%);box-shadow:0 4px 6px rgba(0,0,0,0.1);font-weight:500;}
+        #toast.show{visibility:visible;animation:fadein 0.5s,fadeout 0.5s 2.5s;}
+        @keyframes fadein{from{bottom:0;opacity:0}to{bottom:30px;opacity:1}}
+        @keyframes fadeout{from{bottom:30px;opacity:1}to{bottom:0;opacity:0}}
+        .saving-indicator{display:none;position:fixed;top:70px;right:20px;background:white;border:1px solid #e2e8f0;border-radius:8px;padding:0.5rem 1rem;font-size:0.85rem;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,0.08);}
+        .saving-indicator.active{display:flex;align-items:center;gap:0.5rem;}
+    </style>
+</head>
+<body>
+    <div id="toast"><i class="ri-checkbox-circle-fill"></i> Profile Updated Successfully!</div>
+    <div class="saving-indicator" id="saving-indicator"><i class="ri-loader-4-line ri-spin" style="color:#d34628;"></i> Saving...</div>
+
+    <nav class="navbar" style="padding:1rem 0;background:white;border-bottom:1px solid #eee;">
+        <div class="nav-container" style="max-width:1500px;display:flex;align-items:center;justify-content:space-between;width:100%;">
+            <a href="index.html" class="nav-logo" style="display:inline-flex;flex-direction:column;align-items:center;">
+                <div class="logo-box" style="width:50px;height:50px;font-size:1.5rem;">as</div>
+            </a>
+            <div style="display:flex;align-items:center;gap:1.5rem;font-weight:500;">
+                <a href="dashboard.html" style="color:var(--text-dark);display:flex;align-items:center;gap:0.4rem;">Cancel</a>
+                <button class="btn-primary-st" onclick="saveAllChanges()" id="save-btn"><i class="ri-save-line"></i> Save Changes</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="student-header" style="max-width:1300px;margin:0 auto;">
+        <div><h1 class="student-title">Edit Profile</h1><p class="student-subtitle">Update your personal information — all data saved in real-time</p></div>
+    </div>
+
+    <form id="editForm" onsubmit="event.preventDefault();" class="student-layout" style="grid-template-columns:280px 1fr;max-width:1300px;margin:0 auto 4rem;gap:2rem;align-items:start;">
+        <!-- Left Sidebar -->
+        <div class="st-panel text-center" style="position:sticky;top:100px;padding:2rem 1.5rem;">
+            <div class="profile-pic-container" style="position:relative;width:100px;height:100px;border-radius:50%;background:linear-gradient(135deg,#312e81,#1e1b4b);color:white;display:flex;align-items:center;justify-content:center;font-size:2.5rem;font-weight:700;margin:0 auto 1rem;overflow:hidden;box-shadow:0 4px 6px rgba(0,0,0,0.1);">
+                <span id="avatar-initials">?</span>
+                <img id="avatar-img" src="" style="display:none;width:100%;height:100%;object-fit:cover;" alt="Avatar">
+            </div>
+            <label for="photo-upload" style="cursor:pointer;font-size:0.85rem;color:var(--text-muted);display:inline-flex;align-items:center;gap:0.4rem;padding:0.3rem 0.6rem;border-radius:20px;">
+                <i class="ri-camera-fill"></i> Change photo
+            </label>
+            <input type="file" id="photo-upload" style="display:none;" accept="image/*">
+            <h4 style="margin-top:1.5rem;color:var(--text-dark);font-weight:700;font-size:1.1rem;margin-bottom:0.2rem;" id="sidebar-name">Loading...</h4>
+            <p style="color:var(--text-muted);font-size:0.8rem;word-break:break-all;margin-bottom:2rem;" id="sidebar-email">...</p>
+
+            <div style="display:flex;flex-direction:column;gap:0.5rem;text-align:left;">
+                <a href="dashboard.html" style="padding:0.8rem 1rem;color:var(--text-muted);border-radius:8px;display:flex;align-items:center;gap:0.6rem;font-weight:500;font-size:0.95rem;"><i class="ri-home-4-fill" style="color:#d97706;"></i> Dashboard</a>
+                <a href="edit-profile.html" style="background:#f8fafc;color:#312e81;font-weight:600;padding:0.8rem 1rem;border-radius:8px;display:flex;align-items:center;gap:0.6rem;font-size:0.95rem;"><i class="ri-user-3-fill"></i> Edit Profile</a>
+                <hr style="border:none;border-top:1px solid #e5e7eb;margin:1rem 0;">
+                <a href="#" id="logout-link" style="padding:0.8rem 1rem;color:#dc2626;border-radius:8px;display:flex;align-items:center;gap:0.6rem;font-weight:500;font-size:0.95rem;"><i class="ri-logout-box-r-fill" style="color:#dc2626;"></i> Logout</a>
+            </div>
+        </div>
+
+        <div>
+            <!-- Personal Information -->
+            <div class="st-panel">
+                <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.5rem;">
+                    <i class="ri-user-3-fill" style="font-size:1.3rem;color:#312e81;"></i>
+                    <h3 style="font-size:1.2rem;color:var(--text-dark);">Personal Information</h3>
+                </div>
+                <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:2rem;">This information is used for your applications.</p>
+                <div class="form-grid-2">
+                    <div><label class="st-label">Full Name *</label><input type="text" class="st-input" id="p-fullname" required></div>
+                    <div><label class="st-label">Email Address</label><input type="email" class="st-input" id="p-email" readonly style="background:#f8fafc;color:#94a3b8;cursor:not-allowed;"><p style="font-size:0.75rem;color:var(--text-muted);margin-top:0.4rem;">Email cannot be changed.</p></div>
+                </div>
+                <div><label class="st-label">Phone Number</label><input type="text" class="st-input" id="p-phone" placeholder="+91 98765 43210"></div>
+            </div>
+
+            <!-- Personal Details -->
+            <div class="st-panel">
+                <h3 style="font-size:1.2rem;margin-bottom:1.5rem;color:var(--text-dark);">Personal Details</h3>
+                <div class="form-grid-2">
+                    <div><label class="st-label">Date of Birth</label><input type="date" class="st-input" id="p-dob"></div>
+                    <div><label class="st-label">Gender</label>
+                        <select class="st-input" id="p-gender"><option value="">Select gender</option><option value="Male">Male</option><option value="Female">Female</option><option value="Other">Other</option></select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Address -->
+            <div class="st-panel">
+                <h3 style="font-size:1.2rem;margin-bottom:1.5rem;color:var(--text-dark);">Address</h3>
+                <div style="margin-bottom:1.5rem;"><label class="st-label">Street Address</label><textarea class="st-input" rows="3" id="p-address" placeholder="Enter your full address"></textarea></div>
+                <div class="form-grid-3">
+                    <div><label class="st-label">City</label><input type="text" class="st-input" id="p-city" placeholder="City"></div>
+                    <div><label class="st-label">State</label>
+                        <select class="st-input" id="p-state">
+                            <option value="">Select a state</option>
+                            <option>Andhra Pradesh</option><option>Arunachal Pradesh</option><option>Assam</option><option>Bihar</option><option>Chhattisgarh</option><option>Delhi</option><option>Goa</option><option>Gujarat</option><option>Haryana</option><option>Himachal Pradesh</option><option>Jharkhand</option><option>Karnataka</option><option>Kerala</option><option>Madhya Pradesh</option><option>Maharashtra</option><option>Manipur</option><option>Meghalaya</option><option>Mizoram</option><option>Nagaland</option><option>Odisha</option><option>Punjab</option><option>Rajasthan</option><option>Sikkim</option><option>Tamil Nadu</option><option>Telangana</option><option>Tripura</option><option>Uttar Pradesh</option><option>Uttarakhand</option><option>West Bengal</option>
+                        </select>
+                    </div>
+                    <div><label class="st-label">Pincode</label><input type="text" class="st-input" id="p-pincode" placeholder="123456"></div>
+                </div>
+            </div>
+
+            <!-- Family Details -->
+            <div class="st-panel">
+                <h3 style="font-size:1.2rem;margin-bottom:1.5rem;color:var(--text-dark);">Family Details</h3>
+                <div style="margin-bottom:1.5rem;"><label class="st-label">Father's Name</label><input type="text" class="st-input" id="p-father" placeholder="Father's name"></div>
+                <div style="margin-bottom:1.5rem;"><label class="st-label">Mother's Name</label><input type="text" class="st-input" id="p-mother" placeholder="Mother's name"></div>
+                <div><label class="st-label">Guardian Phone</label><input type="text" class="st-input" id="p-gphone" placeholder="+91 98765 43210"></div>
+            </div>
+
+            <!-- Academic Details -->
+            <div class="st-panel">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;">
+                    <div>
+                        <h3 style="font-size:1.2rem;color:var(--text-dark);margin-bottom:0.2rem;"><i class="ri-book-open-line" style="color:#d34628;"></i> Academic Details</h3>
+                        <p style="font-size:0.85rem;color:var(--text-muted);">Add your 10th, 12th, UG, PG details</p>
+                    </div>
+                    <button type="button" onclick="addAcademicRow()" style="background:#d34628;color:white;border:none;padding:0.4rem 1rem;border-radius:20px;font-size:0.85rem;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:0.3rem;"><i class="ri-add-line"></i> Add</button>
+                </div>
+                <div id="academic-rows">
+                    <div style="text-align:center;padding:1rem;color:var(--text-muted);font-size:0.9rem;" id="academic-empty">
+                        <i class="ri-information-line"></i> No academic details added yet. Click "Add" to get started.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Actions -->
+            <div style="display:flex;justify-content:flex-end;gap:1rem;margin-top:2rem;">
+                <button type="button" class="btn-outline-st" onclick="window.location.href='dashboard.html'">Cancel</button>
+                <button type="button" class="btn-primary-st" id="save-btn" onclick="saveAllChanges()"><i class="ri-save-line"></i> Save Changes</button>
+            </div>
+        </div>
+    </form>
+
+    <script src="js/main.js"></script>
+    <script>
+    let currentUser = null;
+    let userProfile = null;
+    let academicCounter = 0;
+
+    async function initEditProfile() {
+        var session = await supabase.auth.getSession();
+        if (!session || !session.data || !session.data.session) { window.location.href = 'signin.html'; return; }
+        currentUser = session.data.session.user;
+        
+        // Load profile
+        var result = await supabase.from('users').select('*').eq('id', currentUser.id).single();
+        userProfile = result.data;
+        if (userProfile) populateForm(userProfile);
+        
+        // Sidebar info
+        document.getElementById('sidebar-email').textContent = currentUser.email;
+        
+        // Avatar upload handler
+        document.getElementById('photo-upload').addEventListener('change', handleAvatarUpload);
+        
+        // Load academic details
+        await loadAcademicDetails();
+    }
+
+    function populateForm(p) {
+        document.getElementById('p-fullname').value = p.full_name || '';
+        document.getElementById('p-email').value = p.email || currentUser.email;
+        document.getElementById('p-phone').value = p.phone || '';
+        document.getElementById('p-dob').value = p.date_of_birth || '';
+        document.getElementById('p-gender').value = p.gender || '';
+        document.getElementById('p-address').value = p.street_address || p.address || '';
+        document.getElementById('p-city').value = p.city || '';
+        document.getElementById('p-state').value = p.state || '';
+        document.getElementById('p-pincode').value = p.pincode || '';
+        document.getElementById('p-father').value = p.father_name || '';
+        document.getElementById('p-mother').value = p.mother_name || '';
+        document.getElementById('p-gphone').value = p.guardian_phone || '';
+        
+        // Update sidebar
+        var name = p.full_name || 'User';
+        document.getElementById('sidebar-name').textContent = name;
+        var initials = name.split(' ').map(function(n){ return n[0]; }).join('').toUpperCase().substring(0,2);
+        document.getElementById('avatar-initials').textContent = initials;
+        
+        // Load avatar
+        if (p.avatar_url) {
+            document.getElementById('avatar-img').src = p.avatar_url;
+            document.getElementById('avatar-img').style.display = 'block';
+            document.getElementById('avatar-initials').style.display = 'none';
+        }
+    }
+
+    // ===== ACADEMIC DETAILS =====
+    async function loadAcademicDetails() {
+        try {
+            var result = await supabase.from('academic_details').select('*').eq('user_id', currentUser.id).order('education_level');
+            if (result.data && result.data.length > 0) {
+                document.getElementById('academic-empty').style.display = 'none';
+                result.data.forEach(function(row) { renderAcademicRow(row); });
+            }
+        } catch(e) { console.log('Academic load:', e); }
+    }
+
+    function addAcademicRow(prefill) {
+        document.getElementById('academic-empty').style.display = 'none';
+        academicCounter++;
+        var d = prefill || {};
+        var rowId = 'acad-row-' + academicCounter;
+        var dbId = d.id || '';
+        
+        var html = '<div id="'+rowId+'" data-db-id="'+dbId+'" style="border:1px solid #e2e8f0;border-radius:8px;padding:1.2rem;margin-bottom:1rem;background:#fbfbfc;">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">' +
+                '<span style="font-weight:600;color:var(--text-dark);font-size:0.95rem;"><i class="ri-graduation-cap-line" style="color:#d34628;"></i> Education Entry</span>' +
+                '<button type="button" onclick="removeAcademicRow(\''+rowId+'\',\''+dbId+'\')" style="background:none;border:1px solid #fecaca;color:#dc2626;padding:0.2rem 0.6rem;border-radius:6px;font-size:0.8rem;cursor:pointer;"><i class="ri-delete-bin-line"></i> Remove</button>' +
+            '</div>' +
+            '<div class="form-grid-2">' +
+                '<div><label class="st-label">Level *</label>' +
+                    '<select class="st-input acad-level">' +
+                        '<option value="">Select</option>' +
+                        '<option'+(d.education_level==='10th'?' selected':'')+'>10th</option>' +
+                        '<option'+(d.education_level==='12th'?' selected':'')+'>12th</option>' +
+                        '<option'+(d.education_level==='UG'?' selected':'')+'>UG</option>' +
+                        '<option'+(d.education_level==='PG'?' selected':'')+'>PG</option>' +
+                        '<option'+(d.education_level==='Diploma'?' selected':'')+'>Diploma</option>' +
+                    '</select>' +
+                '</div>' +
+                '<div><label class="st-label">Board / University</label><input type="text" class="st-input acad-board" value="'+(d.board_university||'')+'" placeholder="e.g. CBSE, Maharashtra Board"></div>' +
+            '</div>' +
+            '<div class="form-grid-3" style="margin-top:1rem;">' +
+                '<div><label class="st-label">School / College</label><input type="text" class="st-input acad-school" value="'+(d.school_college_name||'')+'" placeholder="Institution name"></div>' +
+                '<div><label class="st-label">Year of Passing</label><input type="number" class="st-input acad-year" value="'+(d.year_of_passing||'')+'" placeholder="2023" min="1990" max="2030"></div>' +
+                '<div><label class="st-label">Percentage / CGPA</label><input type="text" class="st-input acad-score" value="'+(d.percentage_cgpa||'')+'" placeholder="85% or 8.5"></div>' +
+            '</div>' +
+        '</div>';
+        
+        document.getElementById('academic-rows').insertAdjacentHTML('beforeend', html);
+    }
+
+    function renderAcademicRow(data) {
+        addAcademicRow(data);
+    }
+
+    async function removeAcademicRow(rowId, dbId) {
+        document.getElementById(rowId).remove();
+        if (dbId) {
+            try { await supabase.from('academic_details').delete().eq('id', dbId); } catch(e) { console.log('Delete error:', e); }
+        }
+        // Show empty message if no rows left
+        var rows = document.querySelectorAll('#academic-rows > div[id^="acad-row-"]');
+        if (rows.length === 0) document.getElementById('academic-empty').style.display = 'block';
+    }
+
+    async function saveAcademicDetails() {
+        var rows = document.querySelectorAll('#academic-rows > div[id^="acad-row-"]');
+        for (var i = 0; i < rows.length; i++) {
+            var row = rows[i];
+            var level = row.querySelector('.acad-level').value;
+            if (!level) continue;
+            
+            var entry = {
+                user_id: currentUser.id,
+                education_level: level,
+                board_university: row.querySelector('.acad-board').value.trim(),
+                school_college_name: row.querySelector('.acad-school').value.trim(),
+                year_of_passing: parseInt(row.querySelector('.acad-year').value) || null,
+                percentage_cgpa: row.querySelector('.acad-score').value.trim()
+            };
+            
+            var dbId = row.getAttribute('data-db-id');
+            if (dbId) {
+                entry.id = dbId;
+                await supabase.from('academic_details').update(entry).eq('id', dbId);
+            } else {
+                var res = await supabase.from('academic_details').insert(entry).select('id').single();
+                if (res.data) row.setAttribute('data-db-id', res.data.id);
+            }
+        }
+    }
+
+    // ===== AVATAR =====
+    async function handleAvatarUpload(event) {
+        var file = event.target.files[0];
+        if (!file) return;
+        if (file.size > 2 * 1024 * 1024) { Utils.showAlert('Avatar must be under 2MB', 'error'); return; }
+        
+        showSaving();
+        try {
+            var ext = file.name.split('.').pop();
+            var path = currentUser.id + '/avatar.' + ext;
+            await supabase.storage.from('user-avatars').upload(path, file, { upsert: true });
+            var urlResult = supabase.storage.from('user-avatars').getPublicUrl(path);
+            var avatarUrl = urlResult.data.publicUrl;
+            
+            await supabase.from('users').update({ avatar_url: avatarUrl }).eq('id', currentUser.id);
+            
+            document.getElementById('avatar-img').src = avatarUrl;
+            document.getElementById('avatar-img').style.display = 'block';
+            document.getElementById('avatar-initials').style.display = 'none';
+            Utils.showAlert('Avatar updated!', 'success');
+        } catch (err) {
+            console.error('Avatar upload error:', err);
+            Utils.showAlert('Failed to upload avatar', 'error');
+        } finally { hideSaving(); }
+    }
+
+    // ===== SAVE ALL =====
+    async function saveAllChanges() {
+        var btn = document.getElementById('save-btn');
+        btn.disabled = true;
+        btn.innerHTML = '<i class="ri-loader-4-line ri-spin"></i> Saving...';
+        showSaving();
+
+        try {
+            var profileData = {
+                id: currentUser.id,
+                email: currentUser.email,
+                full_name: document.getElementById('p-fullname').value.trim(),
+                phone: document.getElementById('p-phone').value.trim(),
+                date_of_birth: document.getElementById('p-dob').value || null,
+                gender: document.getElementById('p-gender').value || null,
+                street_address: document.getElementById('p-address').value.trim(),
+                city: document.getElementById('p-city').value.trim(),
+                state: document.getElementById('p-state').value,
+                pincode: document.getElementById('p-pincode').value.trim(),
+                father_name: document.getElementById('p-father').value.trim(),
+                mother_name: document.getElementById('p-mother').value.trim(),
+                guardian_phone: document.getElementById('p-gphone').value.trim()
+            };
+
+            var requiredFields = ['full_name','phone','date_of_birth','gender','city','state','pincode'];
+            var isComplete = requiredFields.every(function(f){ return profileData[f] && profileData[f].toString().trim() !== ''; });
+            profileData.profile_complete = isComplete;
+
+            var result = await supabase.from('users').upsert(profileData);
+            if (result.error) throw result.error;
+
+            // Save academic details
+            await saveAcademicDetails();
+
+            var toast = document.getElementById("toast");
+            toast.className = "show";
+            setTimeout(function() { toast.className = toast.className.replace("show", ""); }, 3000);
+            
+            Utils.showAlert('Profile saved successfully!', 'success');
+        } catch (err) {
+            console.error('Save error:', err);
+            Utils.showAlert('Failed to save: ' + err.message, 'error');
+        } finally {
+            btn.disabled = false;
+            btn.innerHTML = '<i class="ri-save-line"></i> Save Changes';
+            hideSaving();
+        }
+    }
+
+    function showSaving() { document.getElementById('saving-indicator').classList.add('active'); }
+    function hideSaving() { document.getElementById('saving-indicator').classList.remove('active'); }
+
+    // Logout
+    document.getElementById('logout-link').addEventListener('click', async function(e) {
+        e.preventDefault();
+        await supabase.auth.signOut();
+        localStorage.clear();
+        window.location.href = 'index.html';
+    });
+
+    document.addEventListener('DOMContentLoaded', initEditProfile);
+    </script>
+</body>
+</html>

@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admission Sphere - Your Gateway to Higher Education</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+
+    <link rel="stylesheet" href="css/main.css" />
+    <link rel="stylesheet" href="css/landing.css" />
+    <script src="https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+    <script src="js/supabase-config.js"></script>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <div class="logo-box"
+                    style="display:inline-flex; vertical-align:middle; align-items:center; justify-content:center;">as
+                </div>
+                <div style="display:inline-flex; vertical-align:middle; flex-direction:column; margin-left:10px;">
+                    <span style="font-weight:700; color:var(--text-dark); line-height:1; font-size:1.1rem;">Admission
+                        Sphere</span>
+                    <span
+                        style="font-size:0.75rem; color:var(--text-muted); line-height:1; text-align:left; font-weight:400; margin-top:0.2rem;">gateway
+                        to higher education</span>
+                </div>
+            </a>
+            <div class="nav-links">
+                <a href="colleges.html" class="nav-link">Colleges</a>
+                <a href="courses.html" class="nav-link">Courses</a>
+                <a href="exams.html" class="nav-link">Exams</a>
+            </div>
+            <div class="nav-search">
+                <i class="ri-search-line search-icon"></i>
+                <input type="text" placeholder="Search colleges, courses, exams..." />
+                <button class="search-btn">Search</button>
+            </div>
+            <div class="nav-actions">
+                <a href="signin.html" class="nav-signin">Sign In</a>
+                <a href="signup.html" class="btn-primary">Get Started</a>
+            </div>
+            <div class="hamburger">
+                <i class="ri-menu-line"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="heroSection">
+        <canvas id="parallaxCanvas"></canvas>
+        <div class="interactive-glow" id="heroGlow"></div>
+        <div class="hero-bg-grid"></div>
+        <div class="hero-container hero-centered">
+            <div class="badge">
+                <i class="ri-sparkling-fill"></i>
+                Your Future Starts Here
+            </div>
+            <h1>Find Your <br /><span class="text-gradient typewriter" id="typewriter"></span><span
+                    class="cursor">|</span></h1>
+            <p class="hero-desc mx-auto">Discover top colleges, explore courses, and prepare for exams. Get personalized
+                guidance for your academic journey.</p>
+
+            <div class="hero-search-box">
+                <i class="ri-search-line search-icon"></i>
+                <input type="text" id="heroSearchInput" placeholder="Search colleges, courses, exams...">
+                <button id="heroSearchBtn" class="btn-primary">Search</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="ri-graduation-cap-line"></i></div>
+                <div class="stat-number text-gradient">3620+</div>
+                <div class="stat-label">Colleges</div>
+                <div class="stat-sub">Verified institutions</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="ri-book-open-line"></i></div>
+                <div class="stat-number text-gradient">649+</div>
+                <div class="stat-label">Courses</div>
+                <div class="stat-sub">Various streams</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="ri-team-line"></i></div>
+                <div class="stat-number text-gradient">10741+</div>
+                <div class="stat-label">Students</div>
+                <div class="stat-sub">Successfully guided</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Section (Find Perfect College) -->
+    <section class="find-college-section">
+        <div class="section-center-badge">
+            <div class="badge"><i class="ri-sparkling-fill"></i> Stream Explorer</div>
+        </div>
+        <h2 class="section-title">Find Your <span class="text-gradient">Perfect College</span></h2>
+        <p class="section-subtitle">Explore top colleges, courses, and exams across various streams</p>
+
+        <div class="tabs-container">
+            <button class="tab active"><i class="ri-book-read-fill"></i> Engineering</button>
+            <button class="tab"><i class="ri-layout-masonry-line"></i> Design</button>
+            <button class="tab"><i class="ri-briefcase-line"></i> Management</button>
+            <button class="tab"><i class="ri-tooth-line"></i> Dental</button>
+            <button class="tab"><i class="ri-hotel-line"></i> Hospitality</button>
+            <button class="tab"><i class="ri-hospital-line"></i> Medical</button>
+        </div>
+
+        <div class="stream-data-grid">
+            <div class="data-col">
+                <div class="col-header">
+                    <h3><i class="ri-building-4-line text-primary"></i> Top Colleges</h3>
+                    <span class="sm-badge">Engineering</span>
+                </div>
+                <ul class="data-list">
+                    <li>
+                        <div class="rank">1</div>
+                        <div class="circle-img" style="background:#f1f1f1"></div>
+                        <span class="name">Alliance University - (AUB)</span>
+                        <i class="ri-arrow-right-s-line icon-chevron"></i>
+                    </li>
+                    <li>
+                        <div class="rank">2</div>
+                        <div class="circle-img" style="background:#ffd700"></div>
+                        <span class="name">Amity University, Mumbai</span>
+                        <i class="ri-arrow-right-s-line icon-chevron"></i>
+                    </li>
+                    <li>
+                        <div class="rank">3</div>
+                        <div class="circle-img" style="background:#eaf8e6"></div>
+                        <span class="name">Centurion University of Tech...</span>
+                        <i class="ri-arrow-right-s-line icon-chevron"></i>
+                    </li>
+                    <li>
+                        <div class="rank">4</div>
+                        <div class="circle-img" style="background:#f5f5f5"></div>
+                        <span class="name">Bennett University</span>
+                        <i class="ri-arrow-right-s-line icon-chevron"></i>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="data-col">
+                <div class="col-header">
+                    <h3><i class="ri-file-text-line text-primary"></i> Important Exams</h3>
+                    <span class="sm-badge">Engineering</span>
+                </div>
+                <ul class="data-list">
+                    <li>
+                        <div class="icon-circle text-primary"><i class="ri-time-line"></i></div>
+                        <span class="name">GATE - Graduate Aptitude Test...</span>
+                        <i class="ri-arrow-right-s-line icon-chevron"></i>
+                    </li>
+                    <li>
+                        <div class="icon-circle text-primary"><i class="ri-time-line"></i></div>
+                        <span class="name">JEE Main - Joint Entrance...</span>
+                        <i class="ri-arrow-right-s-line icon-chevron"></i>
+                    </li>
+                    <li>
+                        <div class="icon-circle text-primary"><i class="ri-time-line"></i></div>
+                        <span class="name">JEE Advanced - Joint Entrance...</span>
+                        <i class="ri-arrow-right-s-line icon-chevron"></i>
+                    </li>
+                    <li>
+                        <div class="icon-circle text-primary"><i class="ri-time-line"></i></div>
+                        <span class="name">MHT-CET - Maharashtra Common...</span>
+                        <i class="ri-arrow-right-s-line icon-chevron"></i>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="data-col">
+                <div class="col-header">
+                    <h3><i class="ri-graduation-cap-line text-primary"></i> Popular Courses</h3>
+                    <span class="sm-badge">Engineering</span>
+                </div>
+                <ul class="data-list">
+                    <li>
+                        <div class="icon-circle text-primary"><i class="ri-line-chart-line"></i></div>
+                        <span class="name">B.E Artificial Intelligence</span>
+                        <i class="ri-arrow-right-s-line icon-chevron"></i>
+                    </li>
+                    <li>
+                        <div class="icon-circle text-primary"><i class="ri-line-chart-line"></i></div>
+                        <span class="name">B.Tech Artificial Intelligence</span>
+                        <i class="ri-arrow-right-s-line icon-chevron"></i>
+                    </li>
+                    <li>
+                        <div class="icon-circle text-primary"><i class="ri-line-chart-line"></i></div>
+                        <span class="name">BCA (Bachelor of Computer App)</span>
+                        <i class="ri-arrow-right-s-line icon-chevron"></i>
+                    </li>
+                    <li>
+                        <div class="icon-circle text-primary"><i class="ri-line-chart-line"></i></div>
+                        <span class="name">B.Tech Cyber Security</span>
+                        <i class="ri-arrow-right-s-line icon-chevron"></i>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Premier Colleges -->
+    <section class="premier-colleges bg-light">
+        <h2 class="section-title text-center">Top Premier <span class="text-gradient">Colleges</span></h2>
+        <p class="section-subtitle text-center">Discover India's premier educational institutions with excellent
+            rankings.</p>
+
+        <div class="cards-carousel">
+            <!-- Card 1 -->
+            <div class="college-card">
+                <div class="card-head">
+                    <div class="c-logo amity"></div>
+                    <div class="premier-tag"><i class="ri-vip-crown-line"></i> Premier</div>
+                </div>
+                <div class="card-stats">
+                    <span class="rank-tag">Rank #151</span>
+                    <span class="star-rating"><i class="ri-star-fill"></i> 4.0</span>
+                </div>
+                <h4>Amity University, Mumbai (AMITYM)</h4>
+                <p class="location"><i class="ri-map-pin-line"></i> Mumbai, Maharashtra</p>
+                <div class="tags-list">
+                    <span>Engineering</span>
+                    <span>Science</span>
+                    <span>Management</span>
+                    <span class="more">+14</span>
+                </div>
+                <a href="college-details.html" class="explore-btn"><i class="ri-graduation-cap-line"></i> Explore
+                    College <i class="ri-arrow-right-line pull-right"></i></a>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="college-card">
+                <div class="card-head">
+                    <div class="c-logo alliance"></div>
+                    <div class="premier-tag"><i class="ri-vip-crown-line"></i> Premier</div>
+                </div>
+                <div class="card-stats">
+                    <span class="star-rating"><i class="ri-star-fill"></i> 4.0</span>
+                </div>
+                <h4>Alliance University - (AUB)</h4>
+                <p class="location"><i class="ri-map-pin-line"></i> Bangalore, Karnataka</p>
+                <div class="tags-list">
+                    <span>Engineering</span>
+                    <span>Management</span>
+                    <span>Law</span>
+                    <span class="more">+3</span>
+                </div>
+                <a href="college-details.html" class="explore-btn fill"><i class="ri-graduation-cap-line"></i> Explore
+                    College <i class="ri-arrow-right-line pull-right"></i></a>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="college-card">
+                <div class="card-head">
+                    <div class="c-logo cvraman"></div>
+                    <div class="premier-tag"><i class="ri-vip-crown-line"></i> Premier</div>
+                </div>
+                <div class="card-stats">
+                    <span class="star-rating"><i class="ri-star-fill"></i> 4.0</span>
+                </div>
+                <h4>C. V. Raman Global University</h4>
+                <p class="location"><i class="ri-map-pin-line"></i> Bhubaneswar, Odisha</p>
+                <div class="tags-list">
+                    <span>Arts/Humanities</span>
+                    <span>Biotech</span>
+                    <span>CS</span>
+                    <span class="more">+4</span>
+                </div>
+                <a href="college-details.html" class="explore-btn"><i class="ri-graduation-cap-line"></i> Explore
+                    College <i class="ri-arrow-right-line pull-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Top Cities to Study -->
+    <section class="cities-section bg-light">
+        <div class="section-center-badge">
+            <div class="badge"><i class="ri-map-pin-line"></i> Popular Destinations</div>
+        </div>
+        <h2 class="section-title">Top Cities to <span class="text-gradient">Study</span></h2>
+        <p class="section-subtitle">Explore colleges in India's most popular education hubs</p>
+
+        <div class="cities-carousel-wrapper" id="citiesWrapper">
+            <button class="nav-btn prev" onclick="manualScrollCities('left')"><i
+                    class="ri-arrow-left-line"></i></button>
+            <div class="cities-grid" id="citiesGrid" style="scroll-behavior: smooth;">
+                <div class="city-card">
+                    <div class="city-img bg-orange-light" style="padding:0; position:relative;">
+                        <img src="lucknow_monument_1776791332771.png"
+                            style="width:100%; height:120px; object-fit:contain; opacity:0.9;" alt="Lucknow">
+                        <span class="count-badge"><i class="ri-building-4-line"></i> 55+</span>
+                    </div>
+                    <div class="city-info">
+                        <h4>Lucknow</h4>
+                        <p><i class="ri-map-pin-line"></i> Uttar Pradesh</p>
+                    </div>
+                </div>
+                <div class="city-card">
+                    <div class="city-img bg-orange-light" style="padding:0; position:relative;">
+                        <img src="ahmedabad_monument_1776791631986.png"
+                            style="width:100%; height:120px; object-fit:contain; opacity:0.9;" alt="Ahmedabad">
+                        <span class="count-badge"><i class="ri-building-4-line"></i> 71+</span>
+                    </div>
+                    <div class="city-info">
+                        <h4>Ahmedabad</h4>
+                        <p><i class="ri-map-pin-line"></i> Gujarat</p>
+                    </div>
+                </div>
+                <div class="city-card">
+                    <div class="city-img bg-orange-light" style="padding:0; position:relative;">
+                        <img src="dehradun_monument_1776791679788.png"
+                            style="width:100%; height:120px; object-fit:contain; opacity:0.9;" alt="Dehradun">
+                        <span class="count-badge"><i class="ri-building-4-line"></i> 38+</span>
+                    </div>
+                    <div class="city-info">
+                        <h4>Dehradun</h4>
+                        <p><i class="ri-map-pin-line"></i> Uttarakhand</p>
+                    </div>
+                </div>
+                <div class="city-card">
+                    <div class="city-img bg-orange-light" style="padding:0; position:relative;">
+                        <img src="jaipur_monument_1776791727385.png"
+                            style="width:100%; height:120px; object-fit:contain; opacity:0.9;" alt="Jaipur">
+                        <span class="count-badge"><i class="ri-building-4-line"></i> 62+</span>
+                    </div>
+                    <div class="city-info">
+                        <h4>Jaipur</h4>
+                        <p><i class="ri-map-pin-line"></i> Rajasthan</p>
+                    </div>
+                </div>
+                <div class="city-card">
+                    <div class="city-img bg-orange-light" style="padding:0; position:relative;">
+                        <img src="nagpur_monument_1776791744916.png"
+                            style="width:100%; height:120px; object-fit:contain; opacity:0.9;" alt="Nagpur">
+                        <span class="count-badge"><i class="ri-building-4-line"></i> 96+</span>
+                    </div>
+                    <div class="city-info">
+                        <h4>Nagpur</h4>
+                        <p><i class="ri-map-pin-line"></i> Maharashtra</p>
+                    </div>
+                </div>
+                <div class="city-card">
+                    <div class="city-img bg-orange-light" style="padding:0; position:relative;">
+                        <img src="pune_monument_1776791759119.png"
+                            style="width:100%; height:120px; object-fit:contain; opacity:0.9;" alt="Pune">
+                        <span class="count-badge"><i class="ri-building-4-line"></i> 85+</span>
+                    </div>
+                    <div class="city-info">
+                        <h4>Pune</h4>
+                        <p><i class="ri-map-pin-line"></i> Maharashtra</p>
+                    </div>
+                </div>
+                <div class="city-card">
+                    <div class="city-img bg-orange-light" style="padding:0; position:relative;">
+                        <img src="delhi_monument.png" style="width:100%; height:120px; object-fit:contain; opacity:0.9;"
+                            alt="Delhi">
+                        <span class="count-badge"><i class="ri-building-4-line"></i> 110+</span>
+                    </div>
+                    <div class="city-info">
+                        <h4>Delhi NCR</h4>
+                        <p><i class="ri-map-pin-line"></i> Delhi</p>
+                    </div>
+                </div>
+                <div class="city-card">
+                    <div class="city-img bg-orange-light" style="padding:0; position:relative;">
+                        <img src="ahmedabad_monument_1776791631986.png"
+                            style="width:100%; height:120px; object-fit:contain; opacity:0.9;" alt="Hyderabad">
+                        <span class="count-badge"><i class="ri-building-4-line"></i> 74+</span>
+                    </div>
+                    <div class="city-info">
+                        <h4>Hyderabad</h4>
+                        <p><i class="ri-map-pin-line"></i> Telangana</p>
+                    </div>
+                </div>
+                <div class="city-card">
+                    <div class="city-img bg-orange-light" style="padding:0; position:relative;">
+                        <img src="lucknow_monument_1776791332771.png"
+                            style="width:100%; height:120px; object-fit:contain; opacity:0.9;" alt="Kolkata">
+                        <span class="count-badge"><i class="ri-building-4-line"></i> 48+</span>
+                    </div>
+                    <div class="city-info">
+                        <h4>Kolkata</h4>
+                        <p><i class="ri-map-pin-line"></i> West Bengal</p>
+                    </div>
+                </div>
+                <div class="city-card">
+                    <div class="city-img bg-orange-light" style="padding:0; position:relative;">
+                        <img src="pune_monument_1776791759119.png"
+                            style="width:100%; height:120px; object-fit:contain; opacity:0.9;" alt="Bangalore">
+                        <span class="count-badge"><i class="ri-building-4-line"></i> 135+</span>
+                    </div>
+                    <div class="city-info">
+                        <h4>Bangalore</h4>
+                        <p><i class="ri-map-pin-line"></i> Karnataka</p>
+                    </div>
+                </div>
+            </div>
+            <button class="nav-btn next" onclick="manualScrollCities('right')"><i
+                    class="ri-arrow-right-line"></i></button>
+        </div>
+
+        <div class="text-center mt-4" style="text-align: center; margin-top: 2rem;">
+            <a href="colleges.html" class="btn-outline" style="border-radius: var(--radius-full); padding: 0.7rem 1.6rem; display: inline-flex; align-items: center; gap: 8px;">
+                <i class="ri-map-pin-range-line"></i> View All Cities <i class="ri-arrow-right-line"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Success Stories Section -->
+    <section class="success-section" style="padding: 5rem 1.5rem; background: var(--bg-light);">
+        <h2 class="section-title text-center">Success <span class="text-primary">Stories</span></h2>
+        <p class="section-subtitle text-center">Hear from students who found their perfect fit through Admission Sphere</p>
+
+        <div class="container" style="max-width:1200px; margin: 0 auto; display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:1.5rem;">
+            <!-- Review 1 -->
+            <div class="card" style="padding:2rem;">
+                <div style="color:#f59e0b; margin-bottom:1rem; font-size:1.2rem;">
+                    <i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i
+                        class="ri-star-fill"></i><i class="ri-star-fill"></i>
+                </div>
+                <p style="color:var(--text-muted); font-style:italic; line-height:1.7; margin-bottom:1.5rem; border-left:3px solid var(--border-color); padding-left:1rem;">
+                    "My time at IIT was transformative. The rigorous curriculum and industry connections opened doors I never imagined."
+                </p>
+                <div style="border-top:1px solid var(--border-light); padding-top:1.5rem;">
+                    <h4 style="font-weight:700; color:var(--text-dark);">Aarav Sharma</h4>
+                    <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:0.5rem;">Mumbai, Maharashtra</p>
+                    <p style="font-size:0.85rem; font-weight:600; color:#10b981;"><i class="ri-check-line"></i> Placed at Google</p>
+                </div>
+            </div>
+
+            <!-- Review 2 -->
+            <div class="card" style="padding:2rem;">
+                <div style="color:#f59e0b; margin-bottom:1rem; font-size:1.2rem;">
+                    <i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i
+                        class="ri-star-fill"></i><i class="ri-star-fill"></i>
+                </div>
+                <p style="color:var(--text-muted); font-style:italic; line-height:1.7; margin-bottom:1.5rem; border-left:3px solid var(--border-color); padding-left:1rem;">
+                    "The faculty is world-class. They truly care about student development and future career prospects."
+                </p>
+                <div style="border-top:1px solid var(--border-light); padding-top:1.5rem;">
+                    <h4 style="font-weight:700; color:var(--text-dark);">Riya Patel</h4>
+                    <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:0.5rem;">Delhi NCR</p>
+                    <p style="font-size:0.85rem; font-weight:600; color:#10b981;"><i class="ri-check-line"></i> Placed at Microsoft</p>
+                </div>
+            </div>
+
+            <!-- Review 3 -->
+            <div class="card" style="padding:2rem;">
+                <div style="color:#f59e0b; margin-bottom:1rem; font-size:1.2rem;">
+                    <i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i
+                        class="ri-star-fill"></i><i class="ri-star-half-line"></i>
+                </div>
+                <p style="color:var(--text-muted); font-style:italic; line-height:1.7; margin-bottom:1.5rem; border-left:3px solid var(--border-color); padding-left:1rem;">
+                    "The placement cell actively supports student recruitment. Got placed in a great company!"
+                </p>
+                <div style="border-top:1px solid var(--border-light); padding-top:1.5rem;">
+                    <h4 style="font-weight:700; color:var(--text-dark);">Priya Singh</h4>
+                    <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:0.5rem;">Bangalore, Karnataka</p>
+                    <p style="font-size:0.85rem; font-weight:600; color:#10b981;"><i class="ri-check-line"></i> Placed at Infosys</p>
+                </div>
+            </div>
+
+            <!-- Review 4 -->
+            <div class="card" style="padding:2rem;">
+                <div style="color:#f59e0b; margin-bottom:1rem; font-size:1.2rem;">
+                    <i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i
+                        class="ri-star-fill"></i><i class="ri-star-fill"></i>
+                </div>
+                <p style="color:var(--text-muted); font-style:italic; line-height:1.7; margin-bottom:1.5rem; border-left:3px solid var(--border-color); padding-left:1rem;">
+                    "The MBA program provides excellent business insights and networking with industry leaders."
+                </p>
+                <div style="border-top:1px solid var(--border-light); padding-top:1.5rem;">
+                    <h4 style="font-weight:700; color:var(--text-dark);">Rohan Mehta</h4>
+                    <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:0.5rem;">Ahmedabad, Gujarat</p>
+                    <p style="font-size:0.85rem; font-weight:600; color:#10b981;"><i class="ri-check-line"></i> Placed at Deloitte</p>
+                </div>
+            </div>
+
+            <!-- Review 5 -->
+            <div class="card" style="padding:2rem;">
+                <div style="color:#f59e0b; margin-bottom:1rem; font-size:1.2rem;">
+                    <i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i
+                        class="ri-star-fill"></i><i class="ri-star-fill"></i>
+                </div>
+                <p style="color:var(--text-muted); font-style:italic; line-height:1.7; margin-bottom:1.5rem; border-left:3px solid var(--border-color); padding-left:1rem;">
+                    "Cracking NEET and getting into a top medical college was my dream. Admission Sphere helped me find the right path."
+                </p>
+                <div style="border-top:1px solid var(--border-light); padding-top:1.5rem;">
+                    <h4 style="font-weight:700; color:var(--text-dark);">Neha Desai</h4>
+                    <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:0.5rem;">Nagpur, Maharashtra</p>
+                    <p style="font-size:0.85rem; font-weight:600; color:#10b981;"><i class="ri-check-line"></i> Resident at AIIMS</p>
+                </div>
+            </div>
+
+            <!-- Review 6 -->
+            <div class="card" style="padding:2rem;">
+                <div style="color:#f59e0b; margin-bottom:1rem; font-size:1.2rem;">
+                    <i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i
+                        class="ri-star-fill"></i><i class="ri-star-fill"></i>
+                </div>
+                <p style="color:var(--text-muted); font-style:italic; line-height:1.7; margin-bottom:1.5rem; border-left:3px solid var(--border-color); padding-left:1rem;">
+                    "The research facilities and mentor support at NIT were exceptional for my M.Tech journey."
+                </p>
+                <div style="border-top:1px solid var(--border-light); padding-top:1.5rem;">
+                    <h4 style="font-weight:700; color:var(--text-dark);">Karan Verma</h4>
+                    <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:0.5rem;">Pune, Maharashtra</p>
+                    <p style="font-size:0.85rem; font-weight:600; color:#10b981;"><i class="ri-check-line"></i> Engineer at TCS</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Automatic horizontal scrolling logic for cities
+        const cityGrid = document.getElementById('citiesGrid');
+        const citiesWrapper = document.getElementById('citiesWrapper');
+        let scrollSpeed = 260; // Approx card width
+        let autoScrollInterval;
+
+        function manualScrollCities(dir) {
+            if (dir === 'left') {
+                cityGrid.scrollBy({ left: -scrollSpeed, behavior: 'smooth' });
+            } else {
+                cityGrid.scrollBy({ left: scrollSpeed, behavior: 'smooth' });
+            }
+        }
+
+        function triggerCityAutoScroll() {
+            autoScrollInterval = setInterval(() => {
+                if (cityGrid.scrollLeft + cityGrid.clientWidth >= cityGrid.scrollWidth - 5) {
+                    cityGrid.scrollTo({ left: 0, behavior: 'smooth' });
+                } else {
+                    cityGrid.scrollBy({ left: scrollSpeed, behavior: 'smooth' });
+                }
+            }, 3000); // scrolls every 3 seconds
+        }
+
+        if (citiesWrapper && cityGrid) {
+            triggerCityAutoScroll();
+            citiesWrapper.addEventListener('mouseenter', () => clearInterval(autoScrollInterval));
+            citiesWrapper.addEventListener('mouseleave', () => triggerCityAutoScroll());
+        }
+    </script>
+
+    <!-- Ready Banner Footer Top -->
+    <section class="ready-banner text-center"
+        style="padding:4.5rem 1.5rem; background:#fbfbfc; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;">
+        <h2 style="font-size:2.2rem; font-weight:800; margin-bottom:1rem; color:#1f2937; text-align: center;">Ready to
+            Find Your Perfect
+            College?</h2>
+        <p
+            style="color:#6b7280; font-size:1.05rem; margin-bottom:2rem; max-width:800px; margin-left:auto; margin-right:auto; text-align: center;">
+            Create your Admission Sphere account today and unlock personalized recommendations, track applications, and
+            save your favorites.</p>
+        <a href="signup.html" class="btn-primary"
+            style="background:#f59e0b; border:none; color:white; padding:0.8rem 2.5rem; font-weight:600; font-size:1.05rem; border-radius:8px; display:inline-block; transition: 0.2s; box-shadow: 0 4px 6px rgba(245, 158, 11, 0.2);">Sign
+            Up Now - It's Free</a>
+    </section>
+
+    <!-- Detailed Dark Footer -->
+    <footer style="background:#c16e5b; color:rgba(255,255,255,0.85); padding:4rem 1.5rem 2rem;">
+        <div class="container"
+            style="max-width:1300px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:3rem;">
+            <div style="min-width: 250px;">
+                <h4
+                    style="color:white; font-size:1rem; font-weight:700; margin-bottom:1.5rem; letter-spacing:1px; text-transform:uppercase;">
+                    About Admission Sphere</h4>
+                <p style="line-height:1.7; margin-bottom:1.5rem; font-size:0.9rem;">Admission Sphere is India's leading
+                    platform for college exploration, course discovery, and entrance exam preparation. We help thousands
+                    of students find their perfect fit.</p>
+                <div style="display:flex; gap:0.8rem;">
+                    <a href="#"
+                        style="width:36px; height:36px; background:rgba(255,255,255,0.1); border-radius:50%; display:flex; align-items:center; justify-content:center; color:white; transition:0.2s;"><i
+                            class="ri-facebook-fill"></i></a>
+                    <a href="#"
+                        style="width:36px; height:36px; background:rgba(255,255,255,0.1); border-radius:50%; display:flex; align-items:center; justify-content:center; color:white; transition:0.2s;"><i
+                            class="ri-twitter-x-line"></i></a>
+                    <a href="#"
+                        style="width:36px; height:36px; background:rgba(255,255,255,0.1); border-radius:50%; display:flex; align-items:center; justify-content:center; color:white; transition:0.2s;"><i
+                            class="ri-instagram-line"></i></a>
+                    <a href="#"
+                        style="width:36px; height:36px; background:rgba(255,255,255,0.1); border-radius:50%; display:flex; align-items:center; justify-content:center; color:white; transition:0.2s;"><i
+                            class="ri-linkedin-fill"></i></a>
+                </div>
+            </div>
+
+            <div>
+                <h4
+                    style="color:white; font-size:1rem; font-weight:700; margin-bottom:1.5rem; letter-spacing:1px; text-transform:uppercase;">
+                    Explore</h4>
+                <ul style="list-style:none; padding:0;">
+                    <li style="margin-bottom:0.8rem;"><a href="colleges.html"
+                            style="color:rgba(255,255,255,0.85); text-decoration:none; transition:0.2s;">Colleges</a>
+                    </li>
+                    <li style="margin-bottom:0.8rem;"><a href="courses.html"
+                            style="color:rgba(255,255,255,0.85); text-decoration:none; transition:0.2s;">Courses</a>
+                    </li>
+                    <li style="margin-bottom:0.8rem;"><a href="exams.html"
+                            style="color:rgba(255,255,255,0.85); text-decoration:none; transition:0.2s;">Entrance
+                            Exams</a></li>
+                    <li style="margin-bottom:0.8rem;"><a href="signin.html"
+                            style="color:rgba(255,255,255,0.85); text-decoration:none; transition:0.2s;">Sign In</a>
+                    </li>
+                </ul>
+            </div>
+
+            <div>
+                <h4
+                    style="color:white; font-size:1rem; font-weight:700; margin-bottom:1.5rem; letter-spacing:1px; text-transform:uppercase;">
+                    Support</h4>
+                <ul style="list-style:none; padding:0;">
+                    <li style="margin-bottom:0.8rem;"><a href="#"
+                            style="color:rgba(255,255,255,0.85); text-decoration:none; transition:0.2s;">FAQ</a></li>
+                    <li style="margin-bottom:0.8rem;"><a href="#"
+                            style="color:rgba(255,255,255,0.85); text-decoration:none; transition:0.2s;">Contact Us</a>
+                    </li>
+                    <li style="margin-bottom:0.8rem;"><a href="#"
+                            style="color:rgba(255,255,255,0.85); text-decoration:none; transition:0.2s;">Privacy
+                            Policy</a></li>
+                    <li style="margin-bottom:0.8rem;"><a href="#"
+                            style="color:rgba(255,255,255,0.85); text-decoration:none; transition:0.2s;">Terms &
+                            Conditions</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4
+                    style="color:white; font-size:1rem; font-weight:700; margin-bottom:1.5rem; letter-spacing:1px; text-transform:uppercase;">
+                    Contact</h4>
+                <div style="margin-bottom:1rem; font-size:0.9rem;">
+                    <p style="margin-bottom:0.5rem;">Email: hello@admissionsphere.in</p>
+                    <p style="margin-bottom:0.5rem;">Phone: +91 98765 43210</p>
+                    <p>Address: Delhi NCR, India</p>
+                </div>
+            </div>
+        </div>
+
+        <div
+            style="max-width:1300px; margin:3rem auto 0; padding-top:1.5rem; border-top:1px solid rgba(255,255,255,0.1); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; font-size:0.85rem; color:rgba(255,255,255,0.6);">
+            <p>&copy; 2026 Admission Sphere. All rights reserved. | Empowering Your Educational Journey</p>
+            <p>Made with <span style="color:#ef4444;">&hearts;</span> for Indian Students</p>
+        </div>
+    </footer>
+
+    <script>
+        // Tab Data Swapping Logic (Engineering, Design, Management, etc.)
+        const tabDataMap = {
+            'Engineering': {
+                colleges: [
+                    { r: '1', bg: '#f1f1f1', name: 'Alliance University - (AUB)' },
+                    { r: '2', bg: '#ffd700', name: 'Amity University, Mumbai' },
+                    { r: '3', bg: '#eaf8e6', name: 'Centurion University of Tech...' },
+                    { r: '4', bg: '#f5f5f5', name: 'Bennett University' }
+                ],
+                exams: [
+                    'GATE - Graduate Aptitude Test...',
+                    'JEE Main - Joint Entrance...',
+                    'JEE Advanced - Joint Entrance...',
+                    'MHT-CET - Maharashtra Common...'
+                ],
+                courses: [
+                    'B.E Artificial Intelligence',
+                    'B.Tech Artificial Intelligence',
+                    'BCA (Bachelor of Computer App)',
+                    'B.Tech Cyber Security'
+                ]
+            },
+            'Design': {
+                colleges: [
+                    { r: '1', bg: '#ffe6e6', name: 'NID National Institute of Design' },
+                    { r: '2', bg: '#e6f2ff', name: 'Srishti Institute of Art' },
+                    { r: '3', bg: '#fff2e6', name: 'Symbiosis Institute of Design' },
+                    { r: '4', bg: '#e6ffe6', name: 'Pearl Academy' }
+                ],
+                exams: [
+                    'NID DAT - Design Aptitude Test',
+                    'UCEED - Undergraduate CEED',
+                    'NIFT Entrance Exam',
+                    'CEED - Common Entrance Exam'
+                ],
+                courses: [
+                    'B.Des Fashion Design',
+                    'B.Des Product Design',
+                    'M.Des Industrial Design',
+                    'B.Des Graphic Design'
+                ]
+            },
+            'Management': {
+                colleges: [
+                    { r: '1', bg: '#e6ccff', name: 'IIM Ahmedabad' },
+                    { r: '2', bg: '#ffe6cc', name: 'ISB Hyderabad' },
+                    { r: '3', bg: '#ccffe6', name: 'XLRI Jamshedpur' },
+                    { r: '4', bg: '#ffcce6', name: 'SPJIMR Mumbai' }
+                ],
+                exams: [
+                    'CAT - Common Admission Test',
+                    'XAT - Xavier Aptitude Test',
+                    'GMAT - Graduate Management...',
+                    'MAT - Management Aptitude Test'
+                ],
+                courses: [
+                    'MBA Finance',
+                    'PGDM Marketing',
+                    'Executive MBA',
+                    'BBA (Bachelor of Business Admin)'
+                ]
+            },
+            'Dental': {
+                colleges: [
+                    { r: '1', bg: '#f1f1f1', name: 'Maulana Azad Institute (MAIDS)' },
+                    { r: '2', bg: '#ffd700', name: 'Manipal College of Dental Sciences' },
+                    { r: '3', bg: '#eaf8e6', name: 'Government Dental College' },
+                    { r: '4', bg: '#f5f5f5', name: 'Nair Hospital Dental College' }
+                ],
+                exams: [
+                    'NEET BDS - National Eligibility...',
+                    'AIPMT - All India Pre-Medical...',
+                    'INI CET Dental',
+                    'State Dental Exams'
+                ],
+                courses: [
+                    'BDS Dental Surgery',
+                    'MDS Orthodontics',
+                    'MDS Periodontics',
+                    'Diploma in Dental Hygiene'
+                ]
+            },
+            'Hospitality': {
+                colleges: [
+                    { r: '1', bg: '#ffe6e6', name: 'IHM Pusa, Delhi' },
+                    { r: '2', bg: '#e6f2ff', name: 'IHM Mumbai' },
+                    { r: '3', bg: '#fff2e6', name: 'Welcomgroup Grad School' },
+                    { r: '4', bg: '#e6ffe6', name: 'IHM Bangalore' }
+                ],
+                exams: [
+                    'NCHMCT JEE',
+                    'AIMA UGAT',
+                    'IIHM eCHAT',
+                    'CUET UG (Hospitality)'
+                ],
+                courses: [
+                    'B.Sc Hotel Management',
+                    'Diploma in Culinary Arts',
+                    'B.A. Culinary Arts',
+                    'PG Diploma in Accommodation'
+                ]
+            },
+            'Medical': {
+                colleges: [
+                    { r: '1', bg: '#e6ccff', name: 'AIIMS New Delhi' },
+                    { r: '2', bg: '#ffe6cc', name: 'CMC Vellore' },
+                    { r: '3', bg: '#ccffe6', name: 'AFMC Pune' },
+                    { r: '4', bg: '#ffcce6', name: 'JIPMER Puducherry' }
+                ],
+                exams: [
+                    'NEET UG - Under Graduate',
+                    'NEET PG - Post Graduate',
+                    'INI-CET - Institute of National...',
+                    'AIIMS Nursing Exam'
+                ],
+                courses: [
+                    'MBBS - Bachelor of Medicine',
+                    'MD General Medicine',
+                    'MS General Surgery',
+                    'B.Sc Nursing'
+                ]
+            }
+        };
+
+        const tabsList = document.querySelectorAll('.tabs-container .tab');
+        const dataCols = document.querySelectorAll('.stream-data-grid .data-col');
+
+        tabsList.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabsList.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+
+                const streamName = tab.innerText.trim();
+                const badgeElements = document.querySelectorAll('.stream-data-grid .sm-badge');
+                badgeElements.forEach(badge => badge.innerText = streamName);
+
+                const mapData = tabDataMap[streamName];
+                if (mapData && dataCols.length >= 3) {
+                    const colList = dataCols[0].querySelector('.data-list');
+                    colList.innerHTML = mapData.colleges.map((c) => `
+                        <li>
+                            <div class="rank">${c.r}</div>
+                            <div class="circle-img" style="background:${c.bg}"></div>
+                            <span class="name">${c.name}</span>
+                            <i class="ri-arrow-right-s-line icon-chevron"></i>
+                        </li>
+                    `).join('');
+
+                    const examList = dataCols[1].querySelector('.data-list');
+                    examList.innerHTML = mapData.exams.map(e => `
+                        <li>
+                            <div class="icon-circle text-primary"><i class="ri-time-line"></i></div>
+                            <span class="name">${e}</span>
+                            <i class="ri-arrow-right-s-line icon-chevron"></i>
+                        </li>
+                    `).join('');
+
+                    const crsList = dataCols[2].querySelector('.data-list');
+                    crsList.innerHTML = mapData.courses.map(crs => `
+                        <li>
+                            <div class="icon-circle text-primary"><i class="ri-line-chart-line"></i></div>
+                            <span class="name">${crs}</span>
+                            <i class="ri-arrow-right-s-line icon-chevron"></i>
+                        </li>
+                    `).join('');
+                }
+            });
+        });
+
+    </script>
+    <script>
+        document.querySelector('.hamburger').addEventListener('click', () => {
+            const links = document.querySelector('.nav-links');
+            links.style.display = links.style.display === 'flex' ? 'none' : 'flex';
+        });
+
+        // Typewriter effect
+        const words = ["Perfect College", "Dream University", "Top Institute", "Right Career"];
+        let wordIndex = 0;
+        let timer;
+        const typewriterElement = document.getElementById('typewriter');
+
+        function typingEffect() {
+            let word = words[wordIndex].split("");
+            var loopTyping = function () {
+                if (word.length > 0) {
+                    typewriterElement.innerHTML += word.shift();
+                } else {
+                    setTimeout(deletingEffect, 2500);
+                    return;
+                }
+                timer = setTimeout(loopTyping, 100);
+            };
+            loopTyping();
+        }
+
+        function deletingEffect() {
+            let word = typewriterElement.innerHTML;
+            let loopDeleting = function () {
+                if (word.length > 0) {
+                    word = word.substring(0, word.length - 1);
+                    typewriterElement.innerHTML = word;
+                } else {
+                    wordIndex = (wordIndex + 1) % words.length;
+                    setTimeout(typingEffect, 500);
+                    return;
+                }
+                timer = setTimeout(loopDeleting, 50);
+            };
+            loopDeleting();
+        }
+        typewriterElement.innerHTML = "";
+        setTimeout(typingEffect, 500);
+
+        // Mouse glow effect and Parallax Canvas
+        const heroSection = document.getElementById('heroSection');
+        const heroGlow = document.getElementById('heroGlow');
+        const canvas = document.getElementById('parallaxCanvas');
+        const ctx = canvas.getContext('2d');
+
+        // Initial setup
+        let mouseX = 0;
+        let mouseY = 0;
+        let isMouseIn = false;
+
+        function resizeCanvas() {
+            canvas.width = heroSection.offsetWidth;
+            canvas.height = heroSection.offsetHeight;
+            mouseX = canvas.width / 2;
+            mouseY = canvas.height / 2;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        heroSection.addEventListener('mousemove', (e) => {
+            const rect = heroSection.getBoundingClientRect();
+            mouseX = e.clientX - rect.left;
+            mouseY = e.clientY - rect.top;
+            isMouseIn = true;
+
+            // Apply glow
+            heroGlow.style.background = `radial-gradient(circle at ${mouseX}px ${mouseY}px, rgba(226, 91, 62, 0.12) 0%, transparent 40%)`;
+        });
+
+        heroSection.addEventListener('mouseleave', () => {
+            isMouseIn = false;
+            heroGlow.style.background = 'transparent';
+        });
+
+        let particles = [];
+        const particleCount = 40;
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 8 + 3;
+                this.type = Math.floor(Math.random() * 3); // 0: circle, 1: solid circle, 2: diamond
+                this.color = Math.random() > 0.5 ? 'rgba(226, 91, 62, 0.4)' : 'rgba(226, 91, 62, 0.2)';
+                this.baseX = this.x;
+                this.baseY = this.y;
+                this.density = (Math.random() * 30) + 10;
+                this.angle = Math.random() * 360;
+                this.driftX = (Math.random() - 0.5) * 0.5;
+                this.driftY = (Math.random() - 0.5) * 0.5;
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.strokeStyle = this.color;
+                ctx.fillStyle = this.color;
+                ctx.lineWidth = 1.5;
+
+                if (this.type === 0) {
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.stroke();
+                } else if (this.type === 1) {
+                    ctx.arc(this.x, this.y, this.size / 1.5, 0, Math.PI * 2);
+                    ctx.fill();
+                } else {
+                    ctx.save();
+                    ctx.translate(this.x, this.y);
+                    ctx.rotate(this.angle);
+                    ctx.rect(-this.size / 2, -this.size / 2, this.size, this.size);
+                    ctx.stroke();
+                    ctx.restore();
+                }
+            }
+
+            update() {
+                // Natural drift
+                this.baseX += this.driftX;
+                this.baseY += this.driftY;
+
+                // Wrap around edges
+                if (this.baseX > canvas.width + 50) this.baseX = -50;
+                if (this.baseX < -50) this.baseX = canvas.width + 50;
+                if (this.baseY > canvas.height + 50) this.baseY = -50;
+                if (this.baseY < -50) this.baseY = canvas.height + 50;
+
+                // Parallax effect from mouse
+                if (isMouseIn) {
+                    let dx = mouseX - (canvas.width / 2);
+                    let dy = mouseY - (canvas.height / 2);
+
+                    // Move opposite to mouse direction smoothly
+                    let targetX = this.baseX - (dx / this.density);
+                    let targetY = this.baseY - (dy / this.density);
+
+                    this.x += (targetX - this.x) * 0.1;
+                    this.y += (targetY - this.y) * 0.1;
+                } else {
+                    this.x += (this.baseX - this.x) * 0.1;
+                    this.y += (this.baseY - this.y) * 0.1;
+                }
+
+                this.angle += 0.01;
+            }
+        }
+
+        for (let i = 0; i < particleCount; i++) {
+            particles.push(new Particle());
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+            }
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+    </script>
+    <script>
+        // Hero Search Forwarding Logic
+        const heroInput = document.getElementById('heroSearchInput');
+        const heroBtn = document.getElementById('heroSearchBtn');
+        const fireSearch = () => {
+            if (!heroInput.value.trim()) return;
+            window.location.href = 'colleges.html?q=' + encodeURIComponent(heroInput.value.trim());
+        };
+        if (heroBtn) heroBtn.addEventListener('click', fireSearch);
+        if (heroInput) heroInput.addEventListener('keyup', (e) => { if (e.key === 'Enter') fireSearch(); });
+    </script>
+</body>
+
+</html>

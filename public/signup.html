@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Admission Sphere</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <script src="https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+    <script src="js/supabase-config.js"></script>
+</head>
+<body class="auth-page bg-light">
+    <div id="toast-container" class="toast-container"></div>
+
+    <div class="auth-split-wrapper">
+        <div class="auth-left text-center">
+            <div class="auth-left-content">
+                <a href="index.html" class="nav-logo mb-2" style="display:inline-flex; align-items:center; margin-bottom: 2rem;">
+                    <div class="logo-box" style="display:inline-flex; align-items:center; justify-content:center;">as</div>
+                    <div style="display:inline-flex; flex-direction:column; margin-left:10px;">
+                        <span style="font-weight:700; color:var(--text-dark); line-height:1; font-size:1.5rem; text-align: left;">Admission Sphere</span>
+                    </div>
+                </a>
+                <h1 style="font-size: 3rem; font-weight:800; line-height:1.2; text-align: left; margin-bottom: 1rem;">
+                    Join thousands of <br/><span class="text-gradient">Students</span>
+                </h1>
+                <p style="text-align: left; color: var(--text-muted); font-size: 1.1rem; margin-bottom: 2.5rem; max-width: 400px;">
+                    Create a free account to shortlist colleges, apply securely, and get personalized counseling.
+                </p>
+                <div class="features-list">
+                    <div class="feature-item">
+                        <div class="f-icon bg-orange-light"><i class="ri-checkbox-circle-line text-primary"></i></div>
+                        <div><h4>Verified Institutions</h4><p>Direct applications to top universities</p></div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="f-icon bg-orange-light"><i class="ri-team-line text-primary"></i></div>
+                        <div><h4>Expert Mentorship</h4><p>Get guided by people who have done it</p></div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="f-icon bg-orange-light"><i class="ri-shield-check-line text-primary"></i></div>
+                        <div><h4>Secure Process</h4><p>Your data is encrypted and completely safe</p></div>
+                    </div>
+                </div>
+            </div>
+            <div class="auth-bg-grid"></div>
+        </div>
+
+        <div class="auth-right">
+            <div class="auth-card-modern" style="max-width: 480px;">
+                <div class="auth-toggle">
+                    <a href="signin.html">Sign In</a>
+                    <a href="signup.html" class="active">Sign Up</a>
+                </div>
+
+                <div style="margin-bottom: 2rem;">
+                    <h2 style="font-size: 2rem; font-weight: 800; margin-bottom: 0.2rem;">Create Account</h2>
+                    <p style="color: var(--text-muted);">Join thousands of students and colleges</p>
+                </div>
+
+                <form id="signup-form" class="auth-form-modern">
+                    <div style="display: flex; gap: 1rem;">
+                        <div class="form-group" style="flex: 1;">
+                            <label>First Name <span style="color:var(--primary-color);">*</span></label>
+                            <div class="input-with-icon"><i class="ri-user-line icon-left"></i><input type="text" id="s-fname" placeholder="First Name" required></div>
+                        </div>
+                        <div class="form-group" style="flex: 1;">
+                            <label>Last Name <span style="color:var(--primary-color);">*</span></label>
+                            <div class="input-with-icon"><input type="text" id="s-lname" placeholder="Last Name" style="padding-left:1rem;" required></div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Email <span style="color:var(--primary-color);">*</span></label>
+                        <div class="input-with-icon"><i class="ri-mail-line icon-left"></i><input type="email" id="signup-email" placeholder="you@example.com" required></div>
+                    </div>
+                    <div class="form-group">
+                        <label>Password <span style="color:var(--primary-color);">*</span> <small style="color:var(--text-muted);">(min 6 chars)</small></label>
+                        <div class="input-with-icon"><i class="ri-lock-line icon-left"></i><input type="password" id="signup-pass" placeholder="••••••••" required minlength="6"></div>
+                    </div>
+                    <div class="form-group">
+                        <label>Confirm Password <span style="color:var(--primary-color);">*</span></label>
+                        <div class="input-with-icon"><i class="ri-lock-line icon-left"></i><input type="password" id="signup-confirm" placeholder="••••••••" required minlength="6"></div>
+                    </div>
+                    <div style="display: flex; align-items:flex-start; gap:0.5rem; margin-top:1rem;">
+                        <input type="checkbox" id="agree" required style="margin-top: 0.3rem;" checked>
+                        <p style="font-size:0.8rem; color:var(--text-muted); margin:0;">
+                            By proceeding you agree to the <a href="#" style="color:var(--primary-color);">Privacy Policy</a> & <a href="#" style="color:var(--primary-color);">Terms</a>.
+                        </p>
+                    </div>
+                    <button type="submit" id="signup-submit-btn" class="btn-primary w-100" style="margin-top:1rem; padding:0.9rem;">Create Account <i class="ri-arrow-right-line"></i></button>
+                </form>
+
+                <div style="text-align:center; margin-top:2rem;">
+                    <a href="index.html" style="color:var(--text-muted); font-size:0.9rem;"><i class="ri-arrow-left-line"></i> Back to Home</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Toast
+        function showToast(message, type) {
+            var c = document.getElementById('toast-container');
+            var t = document.createElement('div');
+            t.className = 'toast toast-' + (type||'success');
+            var icon = type==='error' ? 'ri-error-warning-fill' : 'ri-checkbox-circle-fill';
+            t.innerHTML = '<i class="'+icon+'"></i> <span>'+message+'</span>';
+            c.appendChild(t);
+            setTimeout(function(){ t.classList.add('hide'); setTimeout(function(){ t.remove(); }, 300); }, 5000);
+        }
+
+        // ======= SIGN UP =======
+        document.getElementById('signup-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            var pass = document.getElementById('signup-pass').value;
+            var confirm = document.getElementById('signup-confirm').value;
+            var email = document.getElementById('signup-email').value.trim();
+            var fname = document.getElementById('s-fname').value.trim();
+            var lname = document.getElementById('s-lname').value.trim();
+            var fullName = fname + ' ' + lname;
+
+            if (pass !== confirm) { showToast('Passwords do not match!', 'error'); return; }
+            if (pass.length < 6) { showToast('Password must be at least 6 characters', 'error'); return; }
+
+            var btn = document.getElementById('signup-submit-btn');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="ri-loader-4-line ri-spin"></i> Creating Account...';
+
+            try {
+                var result = await supabase.auth.signUp({
+                    email: email,
+                    password: pass,
+                    options: {
+                        data: { full_name: fullName }
+                    }
+                });
+
+                if (result.error) {
+                    showToast(result.error.message, 'error');
+                    btn.disabled = false;
+                    btn.innerHTML = 'Create Account <i class="ri-arrow-right-line"></i>';
+                    return;
+                }
+
+                // Check if email confirmation is required
+                if (result.data.user && !result.data.session) {
+                    showToast('Account created! Please check your email to confirm.', 'success');
+                    setTimeout(function() { window.location.href = 'signin.html'; }, 3000);
+                } else if (result.data.session) {
+                    // Auto-confirmed — update profile
+                    try {
+                        await supabase.from('users').upsert({
+                            id: result.data.user.id,
+                            email: email,
+                            full_name: fullName
+                        });
+                    } catch(e) { console.warn('Profile upsert note:', e); }
+
+                    showToast('Account created! Redirecting...');
+                    setTimeout(function() { window.location.href = 'dashboard.html'; }, 2000);
+                }
+            } catch (err) {
+                console.error('Sign up error:', err);
+                showToast('Network error. Please try again.', 'error');
+            }
+            btn.disabled = false;
+            btn.innerHTML = 'Create Account <i class="ri-arrow-right-line"></i>';
+        });
+
+        // Already logged in? redirect
+        (async function() {
+            try {
+                var s = await supabase.auth.getSession();
+                if (s && s.data && s.data.session) { window.location.href = 'dashboard.html'; }
+            } catch(e) {}
+        })();
+    </script>
+</body>
+</html>

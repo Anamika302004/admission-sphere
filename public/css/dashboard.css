@@ -1,0 +1,350 @@
+/* ==================== DASHBOARD LAYOUT ==================== */
+.dashboard-container {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    gap: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem;
+    min-height: calc(100vh - 70px - 200px);
+}
+
+/* ==================== SIDEBAR ==================== */
+.dashboard-sidebar {
+    background-color: var(--bg-light);
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    height: fit-content;
+    position: sticky;
+    top: 90px;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.sidebar-link {
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius);
+    color: var(--text-dark);
+    font-weight: 500;
+    transition: var(--transition);
+    display: block;
+    cursor: pointer;
+}
+
+.sidebar-link:hover {
+    background-color: white;
+    color: var(--primary-color);
+}
+
+.sidebar-link.active {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+/* ==================== MAIN CONTENT ==================== */
+.dashboard-main {
+    background-color: var(--bg-white);
+    border-radius: var(--radius);
+    padding: 2rem;
+    box-shadow: var(--shadow);
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.tab-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.tab-header h2 {
+    margin: 0;
+}
+
+/* ==================== APPLICATIONS ==================== */
+.applications-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+.application-card {
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 1.5rem;
+    transition: var(--transition);
+}
+
+.application-card:hover {
+    box-shadow: var(--shadow);
+}
+
+.application-info h3 {
+    margin-bottom: 0.5rem;
+    color: var(--text-dark);
+}
+
+.application-meta {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin: 1rem 0;
+    font-size: 0.9rem;
+}
+
+.meta-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.meta-label {
+    color: var(--text-light);
+    font-size: 0.85rem;
+    margin-bottom: 0.3rem;
+}
+
+.meta-value {
+    color: var(--text-dark);
+    font-weight: 600;
+}
+
+.application-status {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.status-badge {
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.status-submitted {
+    background-color: #d1ecf1;
+    color: #0c5460;
+}
+
+.status-shortlisted {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+.status-selected {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.status-rejected {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+.application-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.application-actions button {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+}
+
+/* ==================== SAVED COLLEGES ==================== */
+.colleges-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.college-card-saved {
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    text-align: center;
+    transition: var(--transition);
+    position: relative;
+}
+
+.college-card-saved:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-4px);
+}
+
+.college-card-saved .college-logo {
+    margin: 0 auto 1rem;
+}
+
+.college-card-saved h3 {
+    margin-bottom: 0.5rem;
+}
+
+.college-card-saved p {
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+}
+
+.college-card-saved .btn-secondary {
+    margin-top: 1rem;
+    width: 100%;
+}
+
+.remove-btn {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: transparent;
+    border: none;
+    color: var(--text-light);
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: var(--transition);
+}
+
+.remove-btn:hover {
+    color: var(--primary-color);
+}
+
+/* ==================== PROFILE FORM ==================== */
+.profile-form {
+    max-width: 600px;
+}
+
+.profile-form .form-group {
+    margin-bottom: 1.5rem;
+}
+
+.profile-form .form-input,
+.profile-form .form-select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    font-size: 1rem;
+}
+
+.profile-form .form-input:disabled {
+    background-color: var(--bg-light);
+    cursor: not-allowed;
+}
+
+/* ==================== SETTINGS ==================== */
+.settings-section {
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.settings-section:last-child {
+    border-bottom: none;
+}
+
+.settings-section h3 {
+    margin-bottom: 1rem;
+    color: var(--text-dark);
+}
+
+.setting-item {
+    margin-bottom: 1rem;
+}
+
+.setting-item .form-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+}
+
+.setting-item input[type="checkbox"] {
+    cursor: pointer;
+    accent-color: var(--primary-color);
+}
+
+.settings-section .btn-secondary {
+    margin-right: 1rem;
+    margin-bottom: 1rem;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 1024px) {
+    .dashboard-container {
+        grid-template-columns: 200px 1fr;
+        gap: 1.5rem;
+        padding: 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-container {
+        grid-template-columns: 1fr;
+        padding: 1rem;
+    }
+    
+    .dashboard-sidebar {
+        position: relative;
+        top: 0;
+        margin-bottom: 2rem;
+    }
+    
+    .sidebar-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+    
+    .sidebar-link {
+        flex: 1;
+        min-width: 120px;
+        text-align: center;
+    }
+    
+    .dashboard-main {
+        padding: 1.5rem;
+    }
+    
+    .tab-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+    
+    .application-card {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .application-meta {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .application-status {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .application-actions {
+        flex-direction: row;
+    }
+    
+    .colleges-grid {
+        grid-template-columns: 1fr;
+    }
+}
